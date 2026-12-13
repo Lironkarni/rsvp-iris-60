@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -15,15 +15,16 @@
           fontFamily: {
             sans: ['Assistant', 'sans-serif'],
             display: ['Rubik', 'sans-serif'],
-            script: ['Great Vibes', 'cursive'],
-            serifDisplay: ['Playfair Display', 'serif'],
+            serifFancy: ['Cormorant Garamond', 'serif'],
+            modernCaps: ['Montserrat', 'sans-serif'],
           },
           colors: {
             forest: '#1D5E52',
             forestDark: '#14453C',
             forestLight: '#E8F1EE',
-            goldAccent: '#C69C53',
-            goldDark: '#9E7735',
+            rosePink: '#C96B8B',
+            rosePinkDark: '#A84E6E',
+            silverTone: '#7B828A',
             creamBg: '#F4F3EE',
             ink: '#3C3F3D',
           }
@@ -91,7 +92,7 @@
         </button>
         <button
           onclick="openEventModal()"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-goldDark transition"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-rosePinkDark transition"
         >
           ערוך פרטים
         </button>
@@ -109,85 +110,109 @@
   <!-- VIEW 1: CLASSIC FESTIVE INVITATION & RSVP LANDING PAGE -->
   <main id="guestView" class="max-w-md mx-auto px-5 pb-12 pt-2 animate-fade-up">
 
-    <!-- Festive Vector Header Illustration -->
-    <div class="relative mx-auto max-w-[330px] pt-1 pb-2 select-none">
-      <svg viewBox="0 0 360 225" class="w-full h-auto drop-shadow-xs" aria-hidden="true">
+    <!-- Festive Vector Header Illustration (Pink & Silver Theme + Birthday Cake) -->
+    <div class="relative mx-auto max-w-[340px] pt-1 pb-2 select-none">
+      <svg viewBox="0 0 360 230" class="w-full h-auto drop-shadow-xs" aria-hidden="true">
         <defs>
-          <radialGradient id="goldBalloon" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#FFF7DF"/>
-            <stop offset="40%" stop-color="#DFB96B"/>
-            <stop offset="85%" stop-color="#B88A3E"/>
-            <stop offset="100%" stop-color="#8F6726"/>
+          <radialGradient id="pinkBalloon" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFF0F5"/>
+            <stop offset="40%" stop-color="#E799B5"/>
+            <stop offset="85%" stop-color="#C96B8B"/>
+            <stop offset="100%" stop-color="#9A4563"/>
           </radialGradient>
-          <radialGradient id="champagneBalloon" cx="35%" cy="30%" r="65%">
+          <radialGradient id="silverBalloon" cx="35%" cy="30%" r="65%">
             <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="55%" stop-color="#EDE4D3"/>
-            <stop offset="100%" stop-color="#C8B99E"/>
+            <stop offset="45%" stop-color="#D9DDE2"/>
+            <stop offset="85%" stop-color="#AEB5BD"/>
+            <stop offset="100%" stop-color="#7E858E"/>
           </radialGradient>
-          <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#A87E38"/>
-            <stop offset="50%" stop-color="#D7B267"/>
-            <stop offset="100%" stop-color="#8C6423"/>
+          <linearGradient id="pinkSilverTitleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B85678"/>
+            <stop offset="50%" stop-color="#D97E9E"/>
+            <stop offset="100%" stop-color="#8C3D59"/>
+          </linearGradient>
+          <linearGradient id="silverStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6F7680"/>
+            <stop offset="50%" stop-color="#9DA4AE"/>
+            <stop offset="100%" stop-color="#686F78"/>
           </linearGradient>
         </defs>
 
-        <path d="M5 12 Q85 45 145 14" fill="none" stroke="#C69C53" stroke-width="1.2"/>
-        <polygon points="22,20 34,24 25,36" fill="#E6C78A"/>
-        <polygon points="48,27 60,29 52,42" fill="#D59B8A"/>
-        <polygon points="75,30 87,30 80,43" fill="#EFECE4"/>
-        <polygon points="102,27 114,24 109,38" fill="#C69C53"/>
+        <!-- Festive Bunting Flags (Pink & Silver) -->
+        <path d="M5 12 Q85 45 145 14" fill="none" stroke="#C96B8B" stroke-width="1.2"/>
+        <polygon points="22,20 34,24 25,36" fill="#E8A5BD"/>
+        <polygon points="48,27 60,29 52,42" fill="#D5D9DF"/>
+        <polygon points="75,30 87,30 80,43" fill="#F4D3DF"/>
+        <polygon points="102,27 114,24 109,38" fill="#B5BCC4"/>
 
-        <path d="M355 12 Q275 45 215 14" fill="none" stroke="#C69C53" stroke-width="1.2"/>
-        <polygon points="338,20 326,24 335,36" fill="#E6C78A"/>
-        <polygon points="312,27 300,29 308,42" fill="#D59B8A"/>
-        <polygon points="285,30 273,30 280,43" fill="#EFECE4"/>
-        <polygon points="258,27 246,24 251,38" fill="#C69C53"/>
+        <path d="M355 12 Q275 45 215 14" fill="none" stroke="#C96B8B" stroke-width="1.2"/>
+        <polygon points="338,20 326,24 335,36" fill="#E8A5BD"/>
+        <polygon points="312,27 300,29 308,42" fill="#D5D9DF"/>
+        <polygon points="285,30 273,30 280,43" fill="#F4D3DF"/>
+        <polygon points="258,27 246,24 251,38" fill="#B5BCC4"/>
 
-        <circle cx="115" cy="48" r="2.2" fill="#C69C53"/>
-        <circle cx="245" cy="46" r="2.2" fill="#C69C53"/>
-        <circle cx="180" cy="22" r="2" fill="#D59B8A"/>
-        <circle cx="95" cy="95" r="2" fill="#B88A3E"/>
-        <circle cx="268" cy="92" r="2" fill="#B88A3E"/>
-        <circle cx="132" cy="145" r="2.3" fill="#C69C53"/>
-        <circle cx="230" cy="142" r="2.3" fill="#C69C53"/>
+        <!-- Sparkle Confetti Dots -->
+        <circle cx="115" cy="48" r="2.2" fill="#C96B8B"/>
+        <circle cx="245" cy="46" r="2.2" fill="#C96B8B"/>
+        <circle cx="180" cy="20" r="2.2" fill="#A8B0B9"/>
+        <circle cx="95" cy="95" r="2" fill="#D982A0"/>
+        <circle cx="268" cy="92" r="2" fill="#9FA6B0"/>
+        <circle cx="132" cy="145" r="2.3" fill="#C96B8B"/>
+        <circle cx="230" cy="142" r="2.3" fill="#9FA6B0"/>
 
-        <path d="M55 95 Q75 145 110 175" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
-        <path d="M40 135 Q70 165 108 180" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
-        <path d="M85 65 Q95 125 115 170" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <!-- Left Balloons (Pink & Silver) -->
+        <path d="M55 95 Q75 145 110 175" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
+        <path d="M40 135 Q70 165 108 180" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
+        <path d="M85 65 Q95 125 115 170" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
 
-        <ellipse cx="86" cy="52" rx="20" ry="25" transform="rotate(-14 86 52)" fill="url(#champagneBalloon)"/>
-        <ellipse cx="52" cy="84" rx="24" ry="30" transform="rotate(-22 52 84)" fill="url(#goldBalloon)"/>
-        <ellipse cx="38" cy="132" rx="21" ry="26" transform="rotate(-28 38 132)" fill="url(#champagneBalloon)"/>
-        <ellipse cx="76" cy="126" rx="18" ry="22" transform="rotate(-10 76 126)" fill="url(#goldBalloon)"/>
+        <ellipse cx="86" cy="52" rx="20" ry="25" transform="rotate(-14 86 52)" fill="url(#silverBalloon)"/>
+        <ellipse cx="52" cy="84" rx="24" ry="30" transform="rotate(-22 52 84)" fill="url(#pinkBalloon)"/>
+        <ellipse cx="38" cy="132" rx="21" ry="26" transform="rotate(-28 38 132)" fill="url(#silverBalloon)"/>
+        <ellipse cx="76" cy="126" rx="18" ry="22" transform="rotate(-10 76 126)" fill="url(#pinkBalloon)"/>
 
-        <path d="M305 95 Q285 145 250 175" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
-        <path d="M320 135 Q290 165 252 180" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
-        <path d="M275 65 Q265 125 245 170" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <!-- Right Balloons (Pink & Silver) -->
+        <path d="M305 95 Q285 145 250 175" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
+        <path d="M320 135 Q290 165 252 180" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
+        <path d="M275 65 Q265 125 245 170" fill="none" stroke="#A6ADB6" stroke-width="0.9"/>
 
-        <ellipse cx="274" cy="52" rx="20" ry="25" transform="rotate(14 274 52)" fill="url(#champagneBalloon)"/>
-        <ellipse cx="308" cy="84" rx="24" ry="30" transform="rotate(22 308 84)" fill="url(#goldBalloon)"/>
-        <ellipse cx="322" cy="132" rx="21" ry="26" transform="rotate(28 322 132)" fill="url(#champagneBalloon)"/>
-        <ellipse cx="284" cy="126" rx="18" ry="22" transform="rotate(10 284 126)" fill="url(#goldBalloon)"/>
+        <ellipse cx="274" cy="52" rx="20" ry="25" transform="rotate(14 274 52)" fill="url(#silverBalloon)"/>
+        <ellipse cx="308" cy="84" rx="24" ry="30" transform="rotate(22 308 84)" fill="url(#pinkBalloon)"/>
+        <ellipse cx="322" cy="132" rx="21" ry="26" transform="rotate(28 322 132)" fill="url(#silverBalloon)"/>
+        <ellipse cx="284" cy="126" rx="18" ry="22" transform="rotate(10 284 126)" fill="url(#pinkBalloon)"/>
 
-        <text x="180" y="84" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="52" fill="url(#goldTextGrad)">Happy</text>
-        <text x="180" y="122" text-anchor="middle" font-family="'Playfair Display', serif" font-size="31" font-weight="500" letter-spacing="2" fill="none" stroke="#9E7735" stroke-width="1.2">BIRTHDAY</text>
+        <!-- Center Typography (New Font: Cormorant Garamond Italic + Montserrat Caps in Pink & Silver) -->
+        <text x="180" y="84" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-weight="700" font-size="48" letter-spacing="1" fill="url(#pinkSilverTitleGrad)">Happy</text>
+        <text x="180" y="120" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="27" font-weight="700" letter-spacing="4" fill="url(#silverStrokeGrad)">BIRTHDAY</text>
 
-        <rect x="122" y="168" width="38" height="36" rx="2" fill="#EBD8DF" stroke="#D3B5C0" stroke-width="1"/>
-        <rect x="138" y="168" width="6" height="36" fill="#C98A9B"/>
-        <rect x="122" y="183" width="38" height="6" fill="#C98A9B"/>
-        <rect x="200" y="170" width="38" height="34" rx="2" fill="#EFE4CE" stroke="#D7C39E" stroke-width="1"/>
-        <rect x="216" y="170" width="6" height="34" fill="#C69C53"/>
-        <rect x="200" y="184" width="38" height="6" fill="#C69C53"/>
-        <rect x="155" y="156" width="50" height="48" rx="2" fill="#F8F5EE" stroke="#D5C8B0" stroke-width="1"/>
-        <rect x="176" y="156" width="8" height="48" fill="#D58A7E"/>
-        <rect x="155" y="176" width="50" height="8" fill="#D58A7E"/>
-        <path d="M180 156 C168 144, 162 154, 178 156 C194 154, 188 144, 180 156 Z" fill="none" stroke="#D58A7E" stroke-width="2.2"/>
+        <!-- Two-Tier Birthday Cake with Lit Candles -->
+        <!-- Cake Stand -->
+        <ellipse cx="180" cy="208" rx="52" ry="6" fill="#C4CAD1"/>
+        <rect x="174" y="208" width="12" height="10" fill="#AEB5BD"/>
+        <ellipse cx="180" cy="218" rx="26" ry="4" fill="#9DA4AE"/>
+
+        <!-- Bottom Cake Tier -->
+        <rect x="142" y="182" width="76" height="25" rx="4" fill="#F6DCE5" stroke="#D996AE" stroke-width="1"/>
+        <path d="M142 188 Q151 196 161 188 Q170 196 180 188 Q189 196 199 188 Q208 196 218 188" fill="none" stroke="#C96B8B" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Top Cake Tier -->
+        <rect x="154" y="160" width="52" height="22" rx="4" fill="#FFFFFF" stroke="#CFD5DC" stroke-width="1"/>
+        <path d="M154 166 Q162 173 171 166 Q180 173 189 166 Q197 173 206 166" fill="none" stroke="#E598B3" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Candles -->
+        <rect x="166" y="145" width="4" height="15" rx="1" fill="#C96B8B"/>
+        <rect x="178" y="142" width="4" height="18" rx="1" fill="#AEB5BD"/>
+        <rect x="190" y="145" width="4" height="15" rx="1" fill="#C96B8B"/>
+
+        <!-- Candle Flames -->
+        <path d="M168 137 C165 141, 166 144, 168 144 C170 144, 171 141, 168 137 Z" fill="#F59E0B"/>
+        <path d="M180 134 C177 138, 178 141, 180 141 C182 141, 183 138, 180 134 Z" fill="#F59E0B"/>
+        <path d="M192 137 C189 141, 190 144, 192 144 C194 144, 195 141, 192 137 Z" fill="#F59E0B"/>
       </svg>
     </div>
 
     <!-- Invitation Details Section -->
     <div class="text-center px-2">
-      <p id="displayEventIntro" class="text-sm sm:text-base text-stone-600 font-normal mb-1">
+      <p id="displayEventIntro" class="text-base sm:text-lg text-stone-600 font-medium mb-1">
         אנו שמחים להזמינכם לחגיגת יום הולדת 60 של
       </p>
 
@@ -196,14 +221,17 @@
       </h1>
 
       <div class="mb-4">
-        <p id="displayEventHebrewDate" class="text-sm sm:text-base text-stone-600">
+        <p id="displayEventDayLabel" class="text-base sm:text-lg text-stone-600 font-medium">
           ששש... זו מסיבת הפתעה! יום שני
         </p>
         <p id="displayEventDate" class="font-display text-2xl sm:text-[26px] font-bold text-forest tracking-wide leading-snug" dir="ltr">
           28-12-2026
         </p>
-        <p id="displayEventTime" class="text-sm sm:text-base font-bold text-ink">
-          בשעה 19:30
+        <p id="displayEventHebrewDate" class="text-base sm:text-lg font-semibold text-stone-700 mt-0.5">
+          י״ח טבת תשפ״ז
+        </p>
+        <p id="displayEventTime" class="text-base sm:text-lg font-bold text-ink mt-0.5">
+          בשעה 19:00
         </p>
       </div>
 
@@ -211,18 +239,18 @@
         <p id="displayVenueName" class="text-base sm:text-lg font-bold text-forest">
           מסעדת פאפוס בשרים
         </p>
-        <p id="displayEventLocation" class="text-sm sm:text-base text-stone-600">
+        <p id="displayEventLocation" class="text-base sm:text-lg text-stone-600">
           רח׳ קלמן גבריאלוב 38, רחובות
         </p>
       </div>
 
-      <p id="displayEventSubtitle" class="text-xs sm:text-sm text-stone-500 max-w-xs mx-auto leading-relaxed mb-4">
+      <p id="displayEventSubtitle" class="text-sm sm:text-base text-stone-600 max-w-sm mx-auto leading-relaxed mb-4">
         האירוע הינו מסיבת הפתעה לאיריס — נא לשמור בסוד ולהגיע בזמן!
       </p>
 
       <div class="mb-7">
-        <p class="text-sm sm:text-base text-stone-600">נשמח לראותכם</p>
-        <p id="displayHostSignature" ondblclick="adminToken ? switchTab('producer') : showLoginView()" class="text-base sm:text-lg font-bold text-ink cursor-pointer select-none">משפחת קרני</p>
+        <p class="text-base sm:text-lg text-stone-600">נשמח לראותכם</p>
+        <p id="displayHostSignature" ondblclick="adminToken ? switchTab('producer') : showLoginView()" class="text-lg sm:text-xl font-bold text-ink cursor-pointer select-none">משפחת קרני</p>
       </div>
 
       <div class="mb-6">
@@ -616,7 +644,7 @@
     const DEFAULT_EVENT = {
       title: 'איריס קרני',
       subtitle: 'האירוע הינו מסיבת הפתעה לאיריס — נא לשמור בסוד ולהגיע בזמן!',
-      date: '28-12-2026 | בשעה 19:30',
+      date: '28-12-2026 | בשעה 19:00',
       location: 'מסעדת פאפוס בשרים, רח׳ קלמן גבריאלוב 38, רחובות'
     };
 
@@ -1053,7 +1081,7 @@
       let digits = phone.replace(/\D/g, '');
       if (digits.startsWith('0')) digits = '972' + digits.substring(1);
       const message = encodeURIComponent(
-        'היי ' + name + '! נשמח לראותך במסיבת ההפתעה ליום הולדת 60 של איריס קרני (28.12.2026 בשעה 19:30, מסעדת פאפוס בשרים רחובות). לאישור הגעה: ' + publicLink()
+        'היי ' + name + '! נשמח לראותך במסיבת ההפתעה ליום הולדת 60 של איריס קרני (28.12.2026 | י״ח טבת תשפ״ז | בשעה 19:00, מסעדת פאפוס בשרים רחובות). לאישור הגעה: ' + publicLink()
       );
       window.open('https://wa.me/' + digits + '?text=' + message, '_blank', 'noopener');
     }
@@ -1199,7 +1227,7 @@
 
     function shareOrContact() {
       const text = encodeURIComponent(
-        'הזמנה למסיבת הפתעה ליום הולדת 60 של איריס קרני! 28.12.2026 בשעה 19:30 במסעדת פאפוס בשרים, רחובות. לאישור הגעה: ' + publicLink()
+        'הזמנה למסיבת הפתעה ליום הולדת 60 של איריס קרני! 28.12.2026 (י״ח טבת תשפ״ז) בשעה 19:00 במסעדת פאפוס בשרים, רחובות. לאישור הגעה: ' + publicLink()
       );
       window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
     }
