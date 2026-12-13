@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מסיבת הפתעה לבדיקה קרני - חוגגים 60! | אישור הגעה</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'sans-serif'],
+            display: ['Rubik', 'sans-serif'],
+          },
+          colors: {
+            champagne: '#C59B5F',
+            champagneDark: '#A37B42',
+            champagneLight: '#F7F1E7',
+            charcoal: '#1C1B1A',
+            warmBg: '#FAF8F5',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 155, 95, 0.22);
+    }
+    .hero-pattern {
+      background-image: radial-gradient(circle at 15% 20%, rgba(197, 155, 95, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(197, 155, 95, 0.12) 0%, transparent 45%);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen hero-pattern antialiased selection:bg-champagne/20 selection:text-charcoal">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne to-champagneDark text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <span id="navEventName" class="font-display font-bold text-base sm:text-lg text-charcoal block leading-tight">מסיבת הפתעה לבדיקה קרני - חוגגים 60!</span>
+          <span class="text-xs text-stone-500 hidden sm:inline">מערכת אישורי הגעה</span>
+        </div>
+      </div>
+
+      <!-- Owner-Only Navigation Controls -->
+      <nav id="adminNav" class="admin-only hidden flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200/70" aria-label="תצוגת מערכת">
+        <button
+          id="tabGuestBtn"
+          onclick="switchTab('guest')"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm"
+        >
+          דף אישור הגעה
+        </button>
+        <button
+          id="tabProducerBtn"
+          onclick="switchTab('producer')"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all flex items-center gap-2"
+        >
+          <span>ניהול מוזמנים</span>
+          <span id="navBadgeCount" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button
+          onclick="adminLogout()"
+          title="התנתקות מניהול"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-stone-500 hover:text-rose-600 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="hidden sm:inline">יציאה</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC GUEST RSVP LANDING PAGE                                -->
+  <!-- ===================================================================== -->
+  <main id="guestView" class="max-w-xl mx-auto px-4 py-8 sm:py-12 animate-fade-up">
+    <!-- Event Invitation Card -->
+    <div class="glass-card rounded-3xl shadow-xl shadow-stone-200/60 overflow-hidden">
+      <!-- Top Accent Banner -->
+      <div class="h-2 bg-gradient-to-l from-champagneDark via-champagne to-amber-300"></div>
+
+      <!-- Organizer Quick Edit Button (Admin Only) -->
+      <div class="admin-only hidden flex justify-end px-6 pt-4">
+        <button
+          onclick="openEventModal()"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-champagneDark bg-stone-100/80 hover:bg-champagneLight/60 px-3 py-1.5 rounded-full transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          ערוך פרטי אירוע
+        </button>
+      </div>
+
+      <!-- Event Header Info -->
+      <div class="px-6 sm:px-10 pt-6 pb-6 text-center border-b border-stone-100">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-champagneLight text-champagneDark font-semibold text-xs tracking-wide mb-3">
+          הזמנה למסיבת הפתעה
+        </span>
+        <h1 id="displayEventTitle" class="font-display text-3xl sm:text-4xl font-bold text-charcoal mb-3 leading-tight">
+          מסיבת הפתעה לבדיקה קרני - חוגגים 60!
+        </h1>
+        <p id="displayEventSubtitle" class="text-stone-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
+          ששש... זו הפתעה! נשמח לראותכם חוגגים איתנו ערב מרגש ושמח לכבוד יום הולדתה ה-60 של אמא שלנו האהובה, בדיקה קרני.
+        </p>
+
+        <!-- Date & Location Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-stone-700">
+          <div class="flex items-center gap-2 bg-stone-50 border border-stone-200/80 px-3.5 py-2 rounded-xl">
+            <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="displayEventDate" class="font-medium">יום שני, 28.12.2026</span>
+          </div>
+          <div class="flex items-center gap-2 bg-stone-50 border border-stone-200/80 px-3.5 py-2 rounded-xl">
+            <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span id="displayEventLocation" class="font-medium">מסעדת פאפוס בשרים, קלמן גבריאלוב 38, רחובות</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RSVP Form Section -->
+      <div id="rsvpFormContainer" class="p-6 sm:p-10">
+        <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-6" novalidate>
+
+          <!-- Attendance Status Selector -->
+          <div>
+            <label class="block text-sm font-semibold text-charcoal mb-2.5">האם תגיעו לחגוג איתנו?</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="btnStatusYes"
+                onclick="selectAttendanceStatus('confirmed')"
+                class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 text-emerald-900 font-bold text-sm sm:text-base transition-all shadow-sm"
+              >
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>מגיע/ה בשמחה</span>
+              </button>
+              <button
+                type="button"
+                id="btnStatusNo"
+                onclick="selectAttendanceStatus('declined')"
+                class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all"
+              >
+                <svg class="w-5 h-5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                <span>לצערי לא אגיע</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Name Input -->
+          <div>
+            <label for="guestName" class="block text-sm font-semibold text-charcoal mb-1.5">
+              שם מלא <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="guestName"
+                required
+                placeholder="לדוגמה: ישראל ישראלי"
+                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
+              />
+            </div>
+            <p id="nameError" class="hidden text-xs text-rose-600 mt-1.5 font-medium">נא להזין שם מלא (לפחות 2 תווים)</p>
+          </div>
+
+          <!-- Phone Number Input -->
+          <div>
+            <label for="guestPhone" class="block text-sm font-semibold text-charcoal mb-1.5">
+              טלפון נייד <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="tel"
+                id="guestPhone"
+                dir="ltr"
+                required
+                placeholder="050-0000000"
+                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-right text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
+              />
+            </div>
+            <p id="phoneError" class="hidden text-xs text-rose-600 mt-1.5 font-medium">נא להזין מספר טלפון תקין (9–12 ספרות)</p>
+          </div>
+
+          <!-- Guest Count Stepper (Hidden when Declined) -->
+          <div id="guestCountWrapper" class="transition-all duration-200">
+            <label class="block text-sm font-semibold text-charcoal mb-2">
+              כמות מגיעים (כולל אותך)
+            </label>
+            <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-2xl p-2.5">
+              <button
+                type="button"
+                onclick="changeGuestCount(-1)"
+                aria-label="הפחת כמות"
+                class="w-11 h-11 rounded-xl bg-white border border-stone-200 text-charcoal hover:bg-stone-100 active:scale-95 flex items-center justify-center text-xl font-bold shadow-sm transition"
+              >
+                −
+              </button>
+              <div class="text-center">
+                <span id="guestCountDisplay" class="font-display text-2xl font-bold text-charcoal">1</span>
+                <span id="guestCountLabel" class="block text-xs text-stone-500">אורח יחיד</span>
+              </div>
+              <button
+                type="button"
+                onclick="changeGuestCount(1)"
+                aria-label="הוסף כמות"
+                class="w-11 h-11 rounded-xl bg-white border border-stone-200 text-charcoal hover:bg-stone-100 active:scale-95 flex items-center justify-center text-xl font-bold shadow-sm transition"
+              >
+                +
+              </button>
+            </div>
+            <!-- Quick Preset Chips -->
+            <div class="flex items-center gap-2 mt-2.5">
+              <span class="text-xs text-stone-500">בחירה מהירה:</span>
+              <button type="button" onclick="setGuestCount(1)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">1</button>
+              <button type="button" onclick="setGuestCount(2)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">זוג (2)</button>
+              <button type="button" onclick="setGuestCount(3)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">3</button>
+              <button type="button" onclick="setGuestCount(4)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">4</button>
+              <button type="button" onclick="setGuestCount(5)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">5</button>
+            </div>
+          </div>
+
+          <!-- Optional Notes / Dietary Preferences -->
+          <div>
+            <label for="guestNotes" class="block text-sm font-semibold text-charcoal mb-1.5">
+              הערות / רגישויות למזון <span class="text-xs font-normal text-stone-400">(אופציונלי)</span>
+            </label>
+            <input
+              type="text"
+              id="guestNotes"
+              placeholder="צמחוני, טבעוני, ללא גלוטן, כיסא תינוק..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            id="rsvpSubmitBtn"
+            type="submit"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-charcoal to-stone-800 hover:from-stone-800 hover:to-charcoal text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-charcoal/20 active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <span>שליחת אישור הגעה</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Confirmation State (Shown after submission) -->
+      <div id="rsvpSuccessContainer" class="hidden p-8 sm:p-12 text-center animate-fade-up">
+        <div id="successIconCircle" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 id="successTitle" class="font-display text-2xl font-bold text-charcoal mb-2">תודה רבה, אישור ההגעה נקלט!</h2>
+        <p id="successSummary" class="text-stone-600 text-sm sm:text-base max-w-sm mx-auto mb-8 leading-relaxed"></p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            onclick="resetRsvpForm()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-50 font-semibold text-sm transition"
+          >
+            עדכון פרטים / שליחה נוספת
+          </button>
+          <button
+            onclick="switchTab('producer')"
+            class="admin-only hidden w-full sm:w-auto px-5 py-2.5 rounded-xl bg-champagneLight hover:bg-champagne/25 text-champagneDark font-semibold text-sm transition"
+          >
+            צפייה ברשימת המוזמנים (מפיק)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Share Link Helper for Organizer (Admin Only) -->
+    <div class="admin-only hidden mt-6 text-center">
+      <button
+        onclick="copyShareLink()"
+        class="inline-flex items-center gap-2 text-xs text-stone-500 hover:text-charcoal bg-white/70 border border-stone-200/80 px-4 py-2 rounded-full shadow-sm transition"
+      >
+        <svg class="w-3.5 h-3.5 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span id="copyLinkLabel">העתק קישור לשליחה למוזמנים</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER LOGIN (only reachable via /admin)                               -->
+  <!-- ===================================================================== -->
+  <section id="loginView" class="hidden max-w-sm mx-auto px-4 py-16 animate-fade-up">
+    <div class="glass-card rounded-3xl shadow-sm border border-stone-200/80 p-8">
+      <div class="w-12 h-12 rounded-2xl bg-charcoal text-champagne flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h1 class="font-display text-xl font-bold text-charcoal text-center mb-1">כניסה לניהול מוזמנים</h1>
+      <p class="text-sm text-stone-500 text-center mb-6">אזור זה מיועד למארגני המסיבה בלבד</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <input
+          type="password"
+          id="adminPasswordInput"
+          autocomplete="current-password"
+          placeholder="סיסמת ניהול"
+          class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none"
+        />
+        <p id="loginError" class="hidden text-xs text-rose-600 font-medium"></p>
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-sm font-semibold transition">כניסה</button>
+      </form>
+      <a href="/" class="block text-center text-xs text-stone-500 hover:text-charcoal mt-5">חזרה לדף אישור ההגעה</a>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PRODUCER RSVP MANAGEMENT DASHBOARD                            -->
+  <!-- ===================================================================== -->
+  <section id="producerView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-fade-up">
+
+    <!-- Dashboard Top Header & Actions -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal">סטטוס אישורי הגעה</h2>
+        <p class="text-sm text-stone-500 mt-0.5">מעקב בזמן אמת אחרי מי שאישר, מי שלא מגיע ומי שטרם ענה</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          onclick="openAddGuestModal()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-sm font-semibold shadow-sm transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>הוסף מוזמן / רשימה</span>
+        </button>
+        <button
+          onclick="exportToCSV()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-charcoal text-sm font-semibold shadow-sm transition"
+        >
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>ייצוא לאקסל (CSV)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
+      <!-- Confirmed Total People -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-emerald-500">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-stone-500">סה״כ מגיעים (אנשים)</span>
+          <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statConfirmedHeads" class="font-display text-3xl font-bold text-emerald-700">0</div>
+        <p id="statConfirmedInvites" class="text-xs text-stone-500 mt-1">מתוך 0 אישורים</p>
+      </div>
+
+      <!-- Pending / Not Responded Yet -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-amber-400">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-stone-500">טרם אישרו (ממתינים)</span>
+          <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statPendingCount" class="font-display text-3xl font-bold text-amber-600">0</div>
+        <p class="text-xs text-stone-500 mt-1">מוזמנים שעדיין לא ענו</p>
+      </div>
+
+      <!-- Declined -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-rose-500">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-stone-500">לא מגיעים</span>
+          <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statDeclinedCount" class="font-display text-3xl font-bold text-rose-600">0</div>
+        <p class="text-xs text-stone-500 mt-1">הודיעו שלא יגיעו</p>
+      </div>
+
+      <!-- Response Rate -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-champagne">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-stone-500">אחוז מענה</span>
+          <span class="w-7 h-7 rounded-lg bg-champagneLight text-champagneDark flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statResponseRate" class="font-display text-3xl font-bold text-charcoal">0%</div>
+        <div class="w-full bg-stone-200 rounded-full h-1.5 mt-2 overflow-hidden">
+          <div id="responseProgressBar" class="bg-champagne h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs & Search Bar -->
+    <div class="glass-card rounded-3xl shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-stone-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+          <button
+            onclick="setFilter('all')"
+            data-filter="all"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white transition"
+          >
+            הכל (<span id="countAll">0</span>)
+          </button>
+          <button
+            onclick="setFilter('confirmed')"
+            data-filter="confirmed"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
+          >
+            אישרו הגעה (<span id="countConfirmed">0</span>)
+          </button>
+          <button
+            onclick="setFilter('pending')"
+            data-filter="pending"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
+          >
+            טרם אישרו (<span id="countPending">0</span>)
+          </button>
+          <button
+            onclick="setFilter('declined')"
+            data-filter="declined"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
+          >
+            לא מגיעים (<span id="countDeclined">0</span>)
+          </button>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-64">
+          <svg class="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderGuestTable()"
+            placeholder="חיפוש לפי שם או טלפון..."
+            class="w-full rounded-xl border border-stone-200 bg-stone-50/70 focus:bg-white pr-10 pl-3 py-2 text-sm text-charcoal placeholder:text-stone-400 focus:border-champagne outline-none transition"
+          />
+        </div>
+      </div>
+
+      <!-- Guests Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-stone-50/90 border-b border-stone-200/80 text-xs font-semibold text-stone-500">
+              <th class="py-3.5 px-4 sm:px-6">שם המוזמן</th>
+              <th class="py-3.5 px-4">טלפון</th>
+              <th class="py-3.5 px-4">סטטוס</th>
+              <th class="py-3.5 px-4 text-center">כמות מגיעים</th>
+              <th class="py-3.5 px-4 hidden md:table-cell">הערות</th>
+              <th class="py-3.5 px-4 text-left">פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="guestTableBody" class="divide-y divide-stone-100 text-sm">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyTableState" class="hidden py-12 px-4 text-center">
+        <p class="text-stone-500 font-medium text-sm">לא נמצאו מוזמנים התואמים לסינון הנוכחי.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: EDIT EVENT DETAILS                                           -->
+  <!-- ===================================================================== -->
+  <div id="editEventModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-xl font-bold text-charcoal">עריכת פרטי האירוע</h3>
+        <button onclick="closeEventModal()" class="text-stone-400 hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="saveEventDetails(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">שם האירוע</label>
+          <input type="text" id="inputEventTitle" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">תיאור קצר / ברכה לאורחים</label>
+          <textarea id="inputEventSubtitle" rows="2" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">תאריך ושעה</label>
+          <input type="text" id="inputEventDate" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">מיקום האירוע</label>
+          <input type="text" id="inputEventLocation" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3">
+          <button type="button" onclick="closeEventModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">ביטול</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white hover:bg-stone-800">שמירת שינויים</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD INVITED GUESTS (TO TRACK WHO HAS NOT RESPONDED YET)      -->
+  <!-- ===================================================================== -->
+  <div id="addGuestModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold text-charcoal">הוספת מוזמנים לרשימה</h3>
+        <button onclick="closeAddGuestModal()" class="text-stone-400 hover:text-charcoal p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-stone-500 mb-4 leading-relaxed">
+        הוסף מוזמנים בסטטוס <strong>"טרם אישרו"</strong>. ברגע שמוזמן ימלא את דף הנחיתה עם מספר הטלפון או השם שלו, המערכת תעדכן את הסטטוס שלו אוטומטית.
+      </p>
+      <form onsubmit="handleAddInvitedGuests(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">
+            הדבק רשימה (שורה לכל מוזמן: <span dir="ltr">שם, טלפון</span>)
+          </label>
+          <textarea
+            id="bulkGuestsInput"
+            rows="5"
+            required
+            placeholder="דנה לוי, 050-1234567&#10;יוסי כהן, 052-7654321&#10;משפחת אברהמי, 054-9876543"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none leading-relaxed"
+          ></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddGuestModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">ביטול</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white hover:bg-stone-800">הוסף לרשימת המעקב</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-2xl shadow-xl"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Owner session token (only the owner, after logging in at /admin, has one)
+    const ADMIN_TOKEN_KEY = 'rsvp_admin_token_v1';
+
+    // Fallback event details shown until the server responds
+    const DEFAULT_EVENT = {
+      title: 'מסיבת הפתעה לבדיקה קרני - חוגגים 60!',
+      subtitle: 'ששש... זו הפתעה! נשמח לראותכם חוגגים איתנו ערב מרגש ושמח לכבוד יום הולדתה ה-60 של אמא שלנו האהובה, בדיקה קרני.',
+      date: 'יום שני, 28.12.2026',
+      location: 'מסעדת פאפוס בשרים, קלמן גבריאלוב 38, רחובות'
+    };
+
+    // Application State
+    let eventDetails = { ...DEFAULT_EVENT };
+    let guests = [];
+    let currentAttendanceStatus = 'confirmed';
+    let currentGuestCount = 1;
+    let currentFilter = 'all';
+    let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
+    const isAdminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderEventDetails();
+      updateGuestCountUI();
+      refreshDashboard();
+      applyAdminVisibility();
+      loadEventDetails();
+
+      if (adminToken) {
+        const ok = await loadGuests();
+        if (ok && isAdminRoute) switchTab('producer');
+      } else if (isAdminRoute) {
+        showLoginView();
+      }
+    });
+
+    // Small fetch helper that attaches the owner token when present
+    async function api(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+      const res = await fetch(path, { ...options, headers });
+      if (res.status === 401 && adminToken && path.startsWith('/api/admin')) {
+        clearAdminSession();
+        showToast('פג תוקף הכניסה לניהול, יש להתחבר מחדש');
+        if (isAdminRoute) showLoginView();
+      }
+      return res;
+    }
+
+    async function loadEventDetails() {
+      try {
+        const res = await fetch('/api/event');
+        if (res.ok) {
+          const data = await res.json();
+          if (data) {
+            eventDetails = data;
+            renderEventDetails();
+          }
+        }
+      } catch (err) {
+        console.error('Error loading event details:', err);
+      }
+    }
+
+    async function loadGuests() {
+      if (!adminToken) return false;
+      try {
+        const res = await api('/api/admin/guests');
+        if (!res.ok) return false;
+        guests = await res.json();
+        refreshDashboard();
+        return true;
+      } catch (err) {
+        console.error('Error loading guests:', err);
+        return false;
+      }
+    }
+
+    // Show or hide every management control depending on whether the owner is logged in
+    function applyAdminVisibility() {
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !adminToken);
+      });
+    }
+
+    function clearAdminSession() {
+      adminToken = '';
+      guests = [];
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      applyAdminVisibility();
+      document.getElementById('producerView').classList.add('hidden');
+      document.getElementById('guestView').classList.remove('hidden');
+    }
+
+    function showLoginView() {
+      document.getElementById('guestView').classList.add('hidden');
+      document.getElementById('producerView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('adminPasswordInput').focus();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const errorEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginSubmitBtn');
+      errorEl.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input.value })
+        });
+        if (!res.ok) {
+          errorEl.textContent = res.status === 503 ? 'סיסמת הניהול טרם הוגדרה באתר' : 'סיסמה שגויה';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        const { token } = await res.json();
+        adminToken = token;
+        localStorage.setItem(ADMIN_TOKEN_KEY, token);
+        input.value = '';
+        document.getElementById('loginView').classList.add('hidden');
+        applyAdminVisibility();
+        await loadGuests();
+        switchTab('producer');
+        showToast('ברוך/ה הבא/ה לניהול המוזמנים');
+      } catch (err) {
+        console.error('Login error:', err);
+        errorEl.textContent = 'שגיאת תקשורת, נסו שוב';
+        errorEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function adminLogout() {
+      clearAdminSession();
+      showToast('התנתקת מאזור הניהול');
+      if (isAdminRoute) history.replaceState(null, '', '/');
+    }
+
+    // Public RSVP link (never the /admin address)
+    function publicLink() {
+      return window.location.origin + '/';
+    }
+
+    // Switch between Guest RSVP Landing Page and Producer Dashboard
+    function switchTab(tabName) {
+      if (tabName === 'producer' && !adminToken) {
+        showLoginView();
+        return;
+      }
+      const guestView = document.getElementById('guestView');
+      const producerView = document.getElementById('producerView');
+      const tabGuestBtn = document.getElementById('tabGuestBtn');
+      const tabProducerBtn = document.getElementById('tabProducerBtn');
+
+      if (tabName === 'guest') {
+        guestView.classList.remove('hidden');
+        producerView.classList.add('hidden');
+        tabGuestBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm';
+        tabProducerBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all flex items-center gap-2';
+      } else {
+        guestView.classList.add('hidden');
+        producerView.classList.remove('hidden');
+        tabProducerBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm flex items-center gap-2';
+        tabGuestBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all';
+        refreshDashboard();
+      }
+    }
+
+    // Select Coming / Not Coming on Guest Form
+    function selectAttendanceStatus(status) {
+      currentAttendanceStatus = status;
+      const btnYes = document.getElementById('btnStatusYes');
+      const btnNo = document.getElementById('btnStatusNo');
+      const countWrapper = document.getElementById('guestCountWrapper');
+
+      if (status === 'confirmed') {
+        btnYes.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 text-emerald-900 font-bold text-sm sm:text-base transition-all shadow-sm';
+        btnNo.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all';
+        countWrapper.classList.remove('hidden');
+        if (currentGuestCount < 1) setGuestCount(1);
+      } else {
+        btnNo.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-rose-500 bg-rose-50/80 text-rose-900 font-bold text-sm sm:text-base transition-all shadow-sm';
+        btnYes.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all';
+        countWrapper.classList.add('hidden');
+      }
+    }
+
+    // Guest Count Controls
+    function changeGuestCount(delta) {
+      const next = Math.min(20, Math.max(1, currentGuestCount + delta));
+      setGuestCount(next);
+    }
+
+    function setGuestCount(num) {
+      currentGuestCount = num;
+      updateGuestCountUI();
+    }
+
+    function updateGuestCountUI() {
+      document.getElementById('guestCountDisplay').textContent = currentGuestCount;
+      const label = document.getElementById('guestCountLabel');
+      if (currentGuestCount === 1) {
+        label.textContent = 'אורח יחיד';
+      } else if (currentGuestCount === 2) {
+        label.textContent = 'זוג (2 אורחים)';
+      } else {
+        label.textContent = `${currentGuestCount} אורחים`;
+      }
+    }
+
+    // Handle Guest RSVP Form Submission
+    async function handleRsvpSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('guestName');
+      const phoneInput = document.getElementById('guestPhone');
+      const notesInput = document.getElementById('guestNotes');
+      const nameError = document.getElementById('nameError');
+      const phoneError = document.getElementById('phoneError');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const notes = notesInput.value.trim();
+      const cleanDigits = phone.replace(/\D/g, '');
+
+      let isValid = true;
+      if (name.length < 2) {
+        nameError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        nameError.classList.add('hidden');
+      }
+
+      if (cleanDigits.length < 9 || cleanDigits.length > 12) {
+        phoneError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        phoneError.classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      const finalCount = currentAttendanceStatus === 'confirmed' ? currentGuestCount : 0;
+      const submitBtn = document.getElementById('rsvpSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60');
+
+      try {
+        const res = await fetch('/api/rsvp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, notes, status: currentAttendanceStatus, count: finalCount })
+        });
+        if (!res.ok) throw new Error('RSVP failed: ' + res.status);
+        if (adminToken) loadGuests();
+        showRsvpConfirmation(name, currentAttendanceStatus, finalCount);
+      } catch (err) {
+        console.error(err);
+        showToast('לא הצלחנו לשמור את אישור ההגעה, נסו שוב');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-60');
+      }
+    }
+
+    // Show Instant Confirmation Screen
+    function showRsvpConfirmation(name, status, count) {
+      document.getElementById('rsvpFormContainer').classList.add('hidden');
+      const successBox = document.getElementById('rsvpSuccessContainer');
+      const iconCircle = document.getElementById('successIconCircle');
+      const titleEl = document.getElementById('successTitle');
+      const summaryEl = document.getElementById('successSummary');
+
+      if (status === 'confirmed') {
+        iconCircle.className = 'w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5';
+        iconCircle.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>`;
+        titleEl.textContent = `איזה כיף ${name}, מחכים לחגוג איתך!`;
+        summaryEl.textContent = `אישור ההגעה שלך עבור ${count === 1 ? 'אורח אחד' : count + ' אורחים'} נקלט בהצלחה. זכרו — זו מסיבת הפתעה לבדיקה!`;
+      } else {
+        iconCircle.className = 'w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mx-auto mb-5';
+        iconCircle.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
+        titleEl.textContent = `תודה שעדכנת אותנו, ${name}`;
+        summaryEl.textContent = 'העדכון שלך שלא תוכל/י להגיע נרשם. נתראה בשמחות הבאות!';
+      }
+
+      successBox.classList.remove('hidden');
+    }
+
+    function resetRsvpForm() {
+      document.getElementById('rsvpForm').reset();
+      selectAttendanceStatus('confirmed');
+      setGuestCount(1);
+      document.getElementById('rsvpSuccessContainer').classList.add('hidden');
+      document.getElementById('rsvpFormContainer').classList.remove('hidden');
+    }
+
+    // Refresh Dashboard KPIs, Filter Counts, and Table
+    function refreshDashboard() {
+      const confirmedList = guests.filter(g => g.status === 'confirmed');
+      const declinedList = guests.filter(g => g.status === 'declined');
+      const pendingList = guests.filter(g => g.status === 'pending');
+
+      const totalConfirmedHeads = confirmedList.reduce((sum, g) => sum + (Number(g.count) || 0), 0);
+      const totalResponded = confirmedList.length + declinedList.length;
+      const responseRate = guests.length > 0 ? Math.round((totalResponded / guests.length) * 100) : 0;
+
+      // Update Top Cards
+      document.getElementById('statConfirmedHeads').textContent = totalConfirmedHeads;
+      document.getElementById('statConfirmedInvites').textContent = `מתוך ${confirmedList.length} אישורים`;
+      document.getElementById('statPendingCount').textContent = pendingList.length;
+      document.getElementById('statDeclinedCount').textContent = declinedList.length;
+      document.getElementById('statResponseRate').textContent = `${responseRate}%`;
+      document.getElementById('responseProgressBar').style.width = `${responseRate}%`;
+
+      // Update Nav & Filter Badges
+      document.getElementById('navBadgeCount').textContent = totalConfirmedHeads;
+      document.getElementById('countAll').textContent = guests.length;
+      document.getElementById('countConfirmed').textContent = confirmedList.length;
+      document.getElementById('countPending').textContent = pendingList.length;
+      document.getElementById('countDeclined').textContent = declinedList.length;
+
+      renderGuestTable();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white transition';
+        } else {
+          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition';
+        }
+      });
+      renderGuestTable();
+    }
+
+    function renderGuestTable() {
+      const tbody = document.getElementById('guestTableBody');
+      const emptyState = document.getElementById('emptyTableState');
+      const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const filtered = guests.filter(g => {
+        const matchesFilter = currentFilter === 'all' || g.status === currentFilter;
+        const matchesSearch =
+          !searchQuery ||
+          g.name.toLowerCase().includes(searchQuery) ||
+          (g.phone && g.phone.includes(searchQuery));
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered
+        .map(guest => {
+          let badgeHtml = '';
+          if (guest.status === 'confirmed') {
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>אישר הגעה
+            </span>`;
+          } else if (guest.status === 'declined') {
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>לא מגיע
+            </span>`;
+          } else {
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>טרם אישר
+            </span>`;
+          }
+
+          const whatsappBtn = guest.phone
+            ? `<button onclick="sendWhatsAppReminder('${escapeHtml(guest.name)}', '${escapeHtml(guest.phone)}')" title="שלח הודעה ב-WhatsApp" class="p-2 rounded-lg text-emerald-600 hover:bg-emerald-50 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              </button>`
+            : '';
+
+          return `
+            <tr class="hover:bg-stone-50/80 transition">
+              <td class="py-3.5 px-4 sm:px-6 font-semibold text-charcoal">${escapeHtml(guest.name)}</td>
+              <td class="py-3.5 px-4 text-stone-600 font-mono text-xs sm:text-sm" dir="ltr">${escapeHtml(guest.phone || '—')}</td>
+              <td class="py-3.5 px-4">${badgeHtml}</td>
+              <td class="py-3.5 px-4 text-center font-display font-bold text-charcoal">
+                ${guest.status === 'confirmed' ? guest.count : '—'}
+              </td>
+              <td class="py-3.5 px-4 text-xs text-stone-500 hidden md:table-cell max-w-[200px] truncate" title="${escapeHtml(guest.notes || '')}">
+                ${escapeHtml(guest.notes || '—')}
+              </td>
+              <td class="py-3.5 px-4 text-left whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  ${whatsappBtn}
+                  <button onclick="deleteGuest(${Number(guest.id)})" title="הסר מהרשימה" class="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // Delete Guest Record
+    async function deleteGuest(id) {
+      const res = await api('/api/admin/guests?id=' + encodeURIComponent(id), { method: 'DELETE' });
+      if (!res.ok) return showToast('המחיקה נכשלה, נסו שוב');
+      guests = guests.filter(g => g.id !== id);
+      refreshDashboard();
+      showToast('המוזמן הוסר מהרשימה');
+    }
+
+    // WhatsApp Reminder Link
+    function sendWhatsAppReminder(name, phone) {
+      let digits = phone.replace(/\D/g, '');
+      if (digits.startsWith('0')) {
+        digits = '972' + digits.substring(1);
+      }
+      const message = encodeURIComponent(
+        `היי ${name}! נשמח מאוד לראותך ב-${eventDetails.title} (${eventDetails.date}) ב${eventDetails.location}. נשמח אם תוכל/י לאשר הגעה בקישור: ${publicLink()}`
+      );
+      window.open(`https://wa.me/${digits}?text=${message}`, '_blank', 'noopener');
+    }
+
+    // Export Guest List to UTF-8 CSV (Excel-friendly)
+    function exportToCSV() {
+      const statusMap = {
+        confirmed: 'אישר הגעה',
+        declined: 'לא מגיע',
+        pending: 'טרם אישר'
+      };
+      const headers = ['שם מלא', 'טלפון', 'סטטוס', 'כמות מגיעים', 'הערות', 'תאריך עדכון'];
+      const rows = guests.map(g => [
+        `"${(g.name || '').replace(/"/g, '""')}"`,
+        `"${(g.phone || '').replace(/"/g, '""')}"`,
+        `"${statusMap[g.status] || g.status}"`,
+        g.status === 'confirmed' ? g.count : 0,
+        `"${(g.notes || '').replace(/"/g, '""')}"`,
+        `"${g.updatedAt || ''}"`
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `rsvp-iris-60-${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('קובץ האקסל (CSV) ירד בהצלחה');
+    }
+
+    // Event Details Modal Controls
+    function renderEventDetails() {
+      document.getElementById('navEventName').textContent = eventDetails.title;
+      document.getElementById('displayEventTitle').textContent = eventDetails.title;
+      document.getElementById('displayEventSubtitle').textContent = eventDetails.subtitle;
+      document.getElementById('displayEventDate').textContent = eventDetails.date;
+      document.getElementById('displayEventLocation').textContent = eventDetails.location;
+    }
+
+    function openEventModal() {
+      document.getElementById('inputEventTitle').value = eventDetails.title;
+      document.getElementById('inputEventSubtitle').value = eventDetails.subtitle;
+      document.getElementById('inputEventDate').value = eventDetails.date;
+      document.getElementById('inputEventLocation').value = eventDetails.location;
+      document.getElementById('editEventModal').classList.remove('hidden');
+    }
+
+    function closeEventModal() {
+      document.getElementById('editEventModal').classList.add('hidden');
+    }
+
+    async function saveEventDetails(e) {
+      e.preventDefault();
+      const next = {
+        title: document.getElementById('inputEventTitle').value.trim(),
+        subtitle: document.getElementById('inputEventSubtitle').value.trim(),
+        date: document.getElementById('inputEventDate').value.trim(),
+        location: document.getElementById('inputEventLocation').value.trim()
+      };
+      const res = await api('/api/event', { method: 'PUT', body: JSON.stringify(next) });
+      if (!res.ok) return showToast('שמירת פרטי האירוע נכשלה');
+      eventDetails = await res.json();
+      renderEventDetails();
+      closeEventModal();
+      showToast('פרטי האירוע עודכנו בהצלחה');
+    }
+
+    // Bulk Add Invited Guests Modal Controls
+    function openAddGuestModal() {
+      document.getElementById('bulkGuestsInput').value = '';
+      document.getElementById('addGuestModal').classList.remove('hidden');
+    }
+
+    function closeAddGuestModal() {
+      document.getElementById('addGuestModal').classList.add('hidden');
+    }
+
+    async function handleAddInvitedGuests(e) {
+      e.preventDefault();
+      const rawText = document.getElementById('bulkGuestsInput').value.trim();
+      if (!rawText) return;
+
+      const list = rawText
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split(/[,|\t]+/);
+          return { name: (parts[0] || '').trim(), phone: (parts[1] || '').trim() };
+        })
+        .filter(g => g.name);
+
+      const res = await api('/api/admin/guests', { method: 'POST', body: JSON.stringify({ guests: list }) });
+      if (!res.ok) return showToast('הוספת המוזמנים נכשלה, נסו שוב');
+      const { added } = await res.json();
+      await loadGuests();
+      closeAddGuestModal();
+      showToast(`נוספו ${added} מוזמנים לרשימת המעקב`);
+    }
+
+    // Copy Share Link using fallback execCommand for iframe compatibility
+    function copyShareLink() {
+      const tempInput = document.createElement('input');
+      tempInput.value = publicLink();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('הקישור הועתק! אפשר לשלוח אותו למוזמנים ב-WhatsApp');
+      } catch (err) {
+        showToast('העתק את כתובת הדף משורת הכתובת למעלה');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
