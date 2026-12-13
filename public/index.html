@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>איריס קרני בת 60 | אישור הגעה </title>
+  <title>איריס קרני בת 60 | אישור הגעה</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,9 @@
     body {
       background-color: #F4F3EE;
       color: #3C3F3D;
+    }
+    .hidden {
+      display: none !important;
     }
     /* Subtle botanical damask background pattern matching classic invitation style */
     .botanical-bg {
@@ -178,24 +181,20 @@
         <text x="180" y="122" text-anchor="middle" font-family="'Playfair Display', serif" font-size="31" font-weight="500" letter-spacing="2" fill="none" stroke="#9E7735" stroke-width="1.2">BIRTHDAY</text>
 
         <!-- Festive Gift Boxes Stack at Bottom Center -->
-        <!-- Left Gift -->
         <rect x="122" y="168" width="38" height="36" rx="2" fill="#EBD8DF" stroke="#D3B5C0" stroke-width="1"/>
         <rect x="138" y="168" width="6" height="36" fill="#C98A9B"/>
         <rect x="122" y="183" width="38" height="6" fill="#C98A9B"/>
-        <!-- Right Gift -->
         <rect x="200" y="170" width="38" height="34" rx="2" fill="#EFE4CE" stroke="#D7C39E" stroke-width="1"/>
         <rect x="216" y="170" width="6" height="34" fill="#C69C53"/>
         <rect x="200" y="184" width="38" height="6" fill="#C69C53"/>
-        <!-- Center Tall Gift -->
         <rect x="155" y="156" width="50" height="48" rx="2" fill="#F8F5EE" stroke="#D5C8B0" stroke-width="1"/>
         <rect x="176" y="156" width="8" height="48" fill="#D58A7E"/>
         <rect x="155" y="176" width="50" height="8" fill="#D58A7E"/>
-        <!-- Ribbon Bow -->
         <path d="M180 156 C168 144, 162 154, 178 156 C194 154, 188 144, 180 156 Z" fill="none" stroke="#D58A7E" stroke-width="2.2"/>
       </svg>
     </div>
 
-    <!-- Invitation Details Section (Matching Reference Layout) -->
+    <!-- Invitation Details Section -->
     <div class="text-center px-2">
       <p id="displayEventIntro" class="text-sm sm:text-base text-stone-600 font-normal mb-1">
         אנו שמחים להזמינכם לחגיגת יום הולדת 60 של
@@ -235,10 +234,10 @@
 
       <div class="mb-7">
         <p class="text-sm sm:text-base text-stone-600">נשמח לראותכם</p>
-        <p id="displayHostSignature" class="text-base sm:text-lg font-bold text-ink">משפחת קרני</p>
+        <p id="displayHostSignature" ondblclick="adminToken ? switchTab('producer') : showLoginView()" class="text-base sm:text-lg font-bold text-ink cursor-pointer select-none">משפחת קרני</p>
       </div>
 
-      <!-- "אנא אשרו השתתפותכם" Section Header -->
+      <!-- Section Header -->
       <div class="mb-6">
         <span class="inline-block font-display text-lg sm:text-xl font-bold text-forest border-b-2 border-forest pb-0.5">
           אנא אשרו השתתפותכם
@@ -252,12 +251,11 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- RSVP FORM (Classic Clean Underline Inputs & Checkbox Style)           -->
+    <!-- RSVP FORM                                                             -->
     <!-- ===================================================================== -->
     <div id="rsvpFormContainer" class="px-2 sm:px-4">
       <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-6" novalidate>
 
-        <!-- Full Name -->
         <div>
           <label for="guestName" class="block text-sm font-bold text-ink mb-1">
             שם מלא
@@ -272,7 +270,6 @@
           <p id="nameError" class="hidden text-xs text-rose-600 mt-1 font-semibold">יש למלא שם מלא</p>
         </div>
 
-        <!-- Mobile Phone -->
         <div>
           <label for="guestPhone" class="block text-sm font-bold text-ink mb-1">
             טלפון נייד
@@ -288,12 +285,10 @@
           <p id="phoneError" class="hidden text-xs text-rose-600 mt-1 text-center font-semibold">יש למלא מספר טלפון תקין</p>
         </div>
 
-        <!-- Attendance Row: מגיעים? כן / לא -->
         <div class="flex items-center justify-between pt-2">
           <span class="text-sm sm:text-base font-bold text-ink">מגיעים?</span>
 
           <div class="flex items-center gap-6">
-            <!-- Yes Option -->
             <button
               type="button"
               id="btnStatusYes"
@@ -310,7 +305,6 @@
 
             <div class="h-9 border-r border-dashed border-stone-400"></div>
 
-            <!-- No Option -->
             <button
               type="button"
               id="btnStatusNo"
@@ -324,7 +318,6 @@
           </div>
         </div>
 
-        <!-- Guest Count Row: כמה אתם? (+) 1 (-) -->
         <div id="guestCountWrapper" class="flex items-center justify-between pt-1 transition-all">
           <span class="text-sm sm:text-base font-bold text-ink">כמה אתם?</span>
 
@@ -349,7 +342,6 @@
           </div>
         </div>
 
-        <!-- Optional Notes / Dietary Preferences -->
         <div>
           <label for="guestNotes" class="block text-xs font-semibold text-stone-500 mb-1">
             הערות / רגישויות למזון <span class="font-normal">(אופציונלי)</span>
@@ -362,7 +354,6 @@
           />
         </div>
 
-        <!-- Submit Button -->
         <div class="pt-3 flex justify-center">
           <button
             id="rsvpSubmitBtn"
@@ -396,7 +387,7 @@
       </button>
     </div>
 
-    <!-- Bottom Action Buttons: נווט (Waze) & צור קשר -->
+    <!-- Bottom Action Buttons: נווט (Waze) & שתף הזמנה -->
     <div class="mt-8 pt-2 px-2 sm:px-4 grid grid-cols-2 gap-3">
       <a
         id="wazeNavLink"
@@ -435,7 +426,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- OWNER LOGIN (only reachable via /admin)                               -->
+  <!-- OWNER LOGIN (reachable via /admin, #admin, or double-click signature) -->
   <!-- ===================================================================== -->
   <section id="loginView" class="hidden max-w-sm mx-auto px-4 py-16 animate-fade-up">
     <div class="bg-white/95 rounded-3xl shadow-sm border border-stone-200 p-8">
@@ -628,8 +619,7 @@
             id="bulkGuestsInput"
             rows="5"
             required
-            placeholder="דנה לוי, 050-1234567
-יוסי כהן, 052-7654321"
+            placeholder="דנה לוי, 050-1234567&#10;יוסי כהן, 052-7654321"
             class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none leading-relaxed"
           ></textarea>
         </div>
@@ -663,28 +653,38 @@
     let currentGuestCount = 1;
     let currentFilter = 'all';
     let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
-    const isAdminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
 
-window.addEventListener('DOMContentLoaded', async () => {
-  const pathClean = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  const onAdmin = pathClean === '/admin' || window.location.hash === '#admin';
+    function checkIsAdminRoute() {
+      const pathClean = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      return pathClean === '/admin' || window.location.hash.toLowerCase() === '#admin';
+    }
 
-  if (onAdmin && !adminToken) {
-    showLoginView();
-  }
+    window.addEventListener('hashchange', () => {
+      if (checkIsAdminRoute()) {
+        if (adminToken) switchTab('producer');
+        else showLoginView();
+      }
+    });
 
-  renderEventDetails();
-  updateGuestCountUI();
-  refreshDashboard();
-  applyAdminVisibility();
-  loadEventDetails();
+    window.addEventListener('DOMContentLoaded', async () => {
+      const onAdmin = checkIsAdminRoute();
 
-  if (adminToken) {
-    const ok = await loadGuests();
-    if (ok && onAdmin) switchTab('producer');
-    else if (!ok && onAdmin) showLoginView();
-  }
-});
+      if (onAdmin && !adminToken) {
+        showLoginView();
+      }
+
+      renderEventDetails();
+      updateGuestCountUI();
+      refreshDashboard();
+      applyAdminVisibility();
+      loadEventDetails();
+
+      if (adminToken) {
+        const ok = await loadGuests();
+        if (ok && onAdmin) switchTab('producer');
+        else if (!ok && onAdmin) showLoginView();
+      }
+    });
 
     async function api(path, options = {}) {
       const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
@@ -693,7 +693,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (res.status === 401 && adminToken && path.startsWith('/api/admin')) {
         clearAdminSession();
         showToast('פג תוקף הכניסה לניהול, יש להתחבר מחדש');
-        if (isAdminRoute) showLoginView();
+        if (checkIsAdminRoute()) showLoginView();
       }
       return res;
     }
@@ -730,6 +730,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     function applyAdminVisibility() {
       document.querySelectorAll('.admin-only').forEach(el => {
         el.classList.toggle('hidden', !adminToken);
+        el.style.display = adminToken ? '' : 'none';
       });
     }
 
@@ -738,15 +739,26 @@ window.addEventListener('DOMContentLoaded', async () => {
       guests = [];
       localStorage.removeItem(ADMIN_TOKEN_KEY);
       applyAdminVisibility();
-      document.getElementById('producerView').classList.add('hidden');
-      document.getElementById('guestView').classList.remove('hidden');
+      const pv = document.getElementById('producerView');
+      const gv = document.getElementById('guestView');
+      pv.classList.add('hidden');
+      pv.style.display = 'none';
+      gv.classList.remove('hidden');
+      gv.style.display = 'block';
     }
 
     function showLoginView() {
-      document.getElementById('guestView').classList.add('hidden');
-      document.getElementById('producerView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-      document.getElementById('adminPasswordInput').focus();
+      const gv = document.getElementById('guestView');
+      const pv = document.getElementById('producerView');
+      const lv = document.getElementById('loginView');
+      gv.classList.add('hidden');
+      gv.style.display = 'none';
+      pv.classList.add('hidden');
+      pv.style.display = 'none';
+      lv.classList.remove('hidden');
+      lv.style.display = 'block';
+      const pwdInput = document.getElementById('adminPasswordInput');
+      if (pwdInput) pwdInput.focus();
     }
 
     async function handleAdminLogin(e) {
@@ -771,7 +783,9 @@ window.addEventListener('DOMContentLoaded', async () => {
         adminToken = token;
         localStorage.setItem(ADMIN_TOKEN_KEY, token);
         input.value = '';
-        document.getElementById('loginView').classList.add('hidden');
+        const lv = document.getElementById('loginView');
+        lv.classList.add('hidden');
+        lv.style.display = 'none';
         applyAdminVisibility();
         await loadGuests();
         switchTab('producer');
@@ -787,7 +801,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     function adminLogout() {
       clearAdminSession();
       showToast('התנתקת מאזור הניהול');
-      if (isAdminRoute) history.replaceState(null, '', '/');
+      if (checkIsAdminRoute()) history.replaceState(null, '', '/');
     }
 
     function publicLink() {
@@ -801,17 +815,25 @@ window.addEventListener('DOMContentLoaded', async () => {
       }
       const guestView = document.getElementById('guestView');
       const producerView = document.getElementById('producerView');
+      const loginView = document.getElementById('loginView');
       const tabGuestBtn = document.getElementById('tabGuestBtn');
       const tabProducerBtn = document.getElementById('tabProducerBtn');
 
+      loginView.classList.add('hidden');
+      loginView.style.display = 'none';
+
       if (tabName === 'guest') {
         guestView.classList.remove('hidden');
+        guestView.style.display = 'block';
         producerView.classList.add('hidden');
+        producerView.style.display = 'none';
         tabGuestBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-forest shadow-xs';
         tabProducerBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition-all flex items-center gap-1.5';
       } else {
         guestView.classList.add('hidden');
+        guestView.style.display = 'none';
         producerView.classList.remove('hidden');
+        producerView.style.display = 'block';
         tabProducerBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-forest shadow-xs flex items-center gap-1.5';
         tabGuestBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition-all';
         refreshDashboard();
@@ -838,6 +860,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         boxNo.innerHTML = '';
 
         countWrapper.classList.remove('hidden');
+        countWrapper.style.display = 'flex';
         if (currentGuestCount < 1) setGuestCount(1);
       } else {
         btnNo.className = 'flex flex-col items-center gap-1 text-rose-700 font-bold transition';
@@ -849,6 +872,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         boxYes.innerHTML = '';
 
         countWrapper.classList.add('hidden');
+        countWrapper.style.display = 'none';
       }
     }
 
@@ -921,7 +945,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
 
     function showRsvpConfirmation(name, status, count) {
-      document.getElementById('rsvpFormContainer').classList.add('hidden');
+      const fc = document.getElementById('rsvpFormContainer');
+      fc.classList.add('hidden');
+      fc.style.display = 'none';
       const successBox = document.getElementById('rsvpSuccessContainer');
       const titleEl = document.getElementById('successTitle');
       const summaryEl = document.getElementById('successSummary');
@@ -935,14 +961,19 @@ window.addEventListener('DOMContentLoaded', async () => {
       }
 
       successBox.classList.remove('hidden');
+      successBox.style.display = 'block';
     }
 
     function resetRsvpForm() {
       document.getElementById('rsvpForm').reset();
       selectAttendanceStatus('confirmed');
       setGuestCount(1);
-      document.getElementById('rsvpSuccessContainer').classList.add('hidden');
-      document.getElementById('rsvpFormContainer').classList.remove('hidden');
+      const sb = document.getElementById('rsvpSuccessContainer');
+      const fc = document.getElementById('rsvpFormContainer');
+      sb.classList.add('hidden');
+      sb.style.display = 'none';
+      fc.classList.remove('hidden');
+      fc.style.display = 'block';
     }
 
     function refreshDashboard() {
@@ -1065,7 +1096,8 @@ window.addEventListener('DOMContentLoaded', async () => {
         `"${(g.notes || '').replace(/"/g, '""')}"`,
         `"${g.updatedAt || ''}"`
       ]);
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const csvContent = '﻿' + [headers.join(','), ...rows.map(r => r.join(','))].join('
+');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1115,11 +1147,15 @@ window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('inputEventSubtitle').value = eventDetails.subtitle;
       document.getElementById('inputEventDate').value = eventDetails.date;
       document.getElementById('inputEventLocation').value = eventDetails.location;
-      document.getElementById('editEventModal').classList.remove('hidden');
+      const m = document.getElementById('editEventModal');
+      m.classList.remove('hidden');
+      m.style.display = 'flex';
     }
 
     function closeEventModal() {
-      document.getElementById('editEventModal').classList.add('hidden');
+      const m = document.getElementById('editEventModal');
+      m.classList.add('hidden');
+      m.style.display = 'none';
     }
 
     async function saveEventDetails(e) {
@@ -1140,11 +1176,15 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     function openAddGuestModal() {
       document.getElementById('bulkGuestsInput').value = '';
-      document.getElementById('addGuestModal').classList.remove('hidden');
+      const m = document.getElementById('addGuestModal');
+      m.classList.remove('hidden');
+      m.style.display = 'flex';
     }
 
     function closeAddGuestModal() {
-      document.getElementById('addGuestModal').classList.add('hidden');
+      const m = document.getElementById('addGuestModal');
+      m.classList.add('hidden');
+      m.style.display = 'none';
     }
 
     async function handleAddInvitedGuests(e) {
@@ -1153,11 +1193,12 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (!rawText) return;
 
       const list = rawText
-        .split('\n')
+        .split('
+')
         .map(l => l.trim())
         .filter(Boolean)
         .map(line => {
-          const parts = line.split(/[,|\t]+/);
+          const parts = line.split(/[,|	]+/);
           return { name: (parts[0] || '').trim(), phone: (parts[1] || '').trim() };
         })
         .filter(g => g.name);
@@ -1196,17 +1237,21 @@ window.addEventListener('DOMContentLoaded', async () => {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
+      toast.style.display = 'block';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.style.display = 'none';
+      }, 3000);
     }
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
   </script>
 </body>
