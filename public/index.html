@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מסיבת הפתעה לבדיקה קרני - חוגגים 60! | אישור הגעה</title>
+  <title>איריס קרני בת 60 | אישור הגעה</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Heebo', 'sans-serif'],
+            sans: ['Assistant', 'sans-serif'],
             display: ['Rubik', 'sans-serif'],
+            script: ['Great Vibes', 'cursive'],
+            serifDisplay: ['Playfair Display', 'serif'],
           },
           colors: {
-            champagne: '#C59B5F',
-            champagneDark: '#A37B42',
-            champagneLight: '#F7F1E7',
-            charcoal: '#1C1B1A',
-            warmBg: '#FAF8F5',
+            forest: '#1D5E52',
+            forestDark: '#14453C',
+            forestLight: '#E8F1EE',
+            goldAccent: '#C69C53',
+            goldDark: '#9E7735',
+            creamBg: '#F4F3EE',
+            ink: '#3C3F3D',
           }
         }
       }
@@ -29,20 +33,27 @@
   </script>
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #1C1B1A;
+      background-color: #F4F3EE;
+      color: #3C3F3D;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(197, 155, 95, 0.22);
+    /* Subtle botanical damask background pattern matching classic invitation style */
+    .botanical-bg {
+      background-color: #F4F3EE;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23DCD9CE' stroke-width='1.1' opacity='0.55'%3E%3Cpath d='M60 15 C50 30, 50 45, 60 60 C70 45, 70 30, 60 15 Z'/%3E%3Cpath d='M60 60 C45 50, 30 50, 15 60 C30 70, 45 70, 60 60 Z'/%3E%3Cpath d='M60 60 C75 50, 90 50, 105 60 C90 70, 75 70, 60 60 Z'/%3E%3Cpath d='M60 105 C50 90, 50 75, 60 60 C70 75, 70 90, 60 105 Z'/%3E%3Ccircle cx='60' cy='60' r='3' fill='%23DCD9CE'/%3E%3Cpath d='M25 25 Q38 32 32 45 Q20 38 25 25 Z'/%3E%3Cpath d='M95 25 Q82 32 88 45 Q100 38 95 25 Z'/%3E%3Cpath d='M25 95 Q38 88 32 75 Q20 82 25 95 Z'/%3E%3Cpath d='M95 95 Q82 88 88 75 Q100 82 95 95 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
-    .hero-pattern {
-      background-image: radial-gradient(circle at 15% 20%, rgba(197, 155, 95, 0.14) 0%, transparent 45%),
-                        radial-gradient(circle at 85% 80%, rgba(197, 155, 95, 0.12) 0%, transparent 45%);
+    .underline-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #2C665B;
+      border-radius: 0;
+      transition: border-color 0.2s ease;
+    }
+    .underline-input:focus {
+      outline: none;
+      border-bottom: 2px solid #14453C;
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
@@ -50,276 +61,375 @@
     }
   </style>
 </head>
-<body class="min-h-screen hero-pattern antialiased selection:bg-champagne/20 selection:text-charcoal">
+<body class="min-h-screen botanical-bg antialiased selection:bg-forest/15 selection:text-forestDark">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne to-champagneDark text-white flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-        <div>
-          <span id="navEventName" class="font-display font-bold text-base sm:text-lg text-charcoal block leading-tight">מסיבת הפתעה לבדיקה קרני - חוגגים 60!</span>
-          <span class="text-xs text-stone-500 hidden sm:inline">מערכת אישורי הגעה</span>
-        </div>
+  <!-- Owner-Only Top Bar (Completely hidden from regular guests) -->
+  <header id="adminTopBar" class="admin-only hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest"></span>
+        <span class="font-display font-bold text-sm text-ink">מצב ניהול — איריס קרני בת 60</span>
       </div>
 
-      <!-- Owner-Only Navigation Controls -->
-      <nav id="adminNav" class="admin-only hidden flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200/70" aria-label="תצוגת מערכת">
+      <nav class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200/70" aria-label="תצוגת מערכת">
         <button
           id="tabGuestBtn"
           onclick="switchTab('guest')"
-          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-forest shadow-xs"
         >
-          דף אישור הגעה
+          תצוגת הזמנה
         </button>
         <button
           id="tabProducerBtn"
           onclick="switchTab('producer')"
-          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all flex items-center gap-2"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition-all flex items-center gap-1.5"
         >
           <span>ניהול מוזמנים</span>
-          <span id="navBadgeCount" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          <span id="navBadgeCount" class="bg-forestLight text-forest text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button
+          onclick="openEventModal()"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-goldDark transition"
+        >
+          ערוך פרטים
         </button>
         <button
           onclick="adminLogout()"
-          title="התנתקות מניהול"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-stone-500 hover:text-rose-600 transition"
+          title="התנתקות"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-500 hover:text-rose-600 transition"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          <span class="hidden sm:inline">יציאה</span>
+          יציאה
         </button>
       </nav>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: PUBLIC GUEST RSVP LANDING PAGE                                -->
+  <!-- VIEW 1: CLASSIC FESTIVE INVITATION & RSVP LANDING PAGE                -->
   <!-- ===================================================================== -->
-  <main id="guestView" class="max-w-xl mx-auto px-4 py-8 sm:py-12 animate-fade-up">
-    <!-- Event Invitation Card -->
-    <div class="glass-card rounded-3xl shadow-xl shadow-stone-200/60 overflow-hidden">
-      <!-- Top Accent Banner -->
-      <div class="h-2 bg-gradient-to-l from-champagneDark via-champagne to-amber-300"></div>
+  <main id="guestView" class="max-w-md mx-auto px-5 pb-12 pt-2 animate-fade-up">
 
-      <!-- Organizer Quick Edit Button (Admin Only) -->
-      <div class="admin-only hidden flex justify-end px-6 pt-4">
-        <button
-          onclick="openEventModal()"
-          class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-champagneDark bg-stone-100/80 hover:bg-champagneLight/60 px-3 py-1.5 rounded-full transition"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
-          ערוך פרטי אירוע
-        </button>
-      </div>
+    <!-- Festive Vector Header Illustration (Balloons, Bunting, Gold Happy Birthday, Gifts) -->
+    <div class="relative mx-auto max-w-[330px] pt-1 pb-2 select-none">
+      <svg viewBox="0 0 360 225" class="w-full h-auto drop-shadow-xs" aria-hidden="true">
+        <defs>
+          <radialGradient id="goldBalloon" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFF7DF"/>
+            <stop offset="40%" stop-color="#DFB96B"/>
+            <stop offset="85%" stop-color="#B88A3E"/>
+            <stop offset="100%" stop-color="#8F6726"/>
+          </radialGradient>
+          <radialGradient id="champagneBalloon" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="55%" stop-color="#EDE4D3"/>
+            <stop offset="100%" stop-color="#C8B99E"/>
+          </radialGradient>
+          <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#A87E38"/>
+            <stop offset="50%" stop-color="#D7B267"/>
+            <stop offset="100%" stop-color="#8C6423"/>
+          </linearGradient>
+        </defs>
 
-      <!-- Event Header Info -->
-      <div class="px-6 sm:px-10 pt-6 pb-6 text-center border-b border-stone-100">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-champagneLight text-champagneDark font-semibold text-xs tracking-wide mb-3">
-          הזמנה למסיבת הפתעה
-        </span>
-        <h1 id="displayEventTitle" class="font-display text-3xl sm:text-4xl font-bold text-charcoal mb-3 leading-tight">
-          מסיבת הפתעה לבדיקה קרני - חוגגים 60!
-        </h1>
-        <p id="displayEventSubtitle" class="text-stone-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
-          ששש... זו הפתעה! נשמח לראותכם חוגגים איתנו ערב מרגש ושמח לכבוד יום הולדתה ה-60 של אמא שלנו האהובה, בדיקה קרני.
+        <!-- Festive Bunting Flags -->
+        <path d="M5 12 Q85 45 145 14" fill="none" stroke="#C69C53" stroke-width="1.2"/>
+        <polygon points="22,20 34,24 25,36" fill="#E6C78A"/>
+        <polygon points="48,27 60,29 52,42" fill="#D59B8A"/>
+        <polygon points="75,30 87,30 80,43" fill="#EFECE4"/>
+        <polygon points="102,27 114,24 109,38" fill="#C69C53"/>
+
+        <path d="M355 12 Q275 45 215 14" fill="none" stroke="#C69C53" stroke-width="1.2"/>
+        <polygon points="338,20 326,24 335,36" fill="#E6C78A"/>
+        <polygon points="312,27 300,29 308,42" fill="#D59B8A"/>
+        <polygon points="285,30 273,30 280,43" fill="#EFECE4"/>
+        <polygon points="258,27 246,24 251,38" fill="#C69C53"/>
+
+        <!-- Confetti Dots & Stars -->
+        <circle cx="115" cy="48" r="2.2" fill="#C69C53"/>
+        <circle cx="245" cy="46" r="2.2" fill="#C69C53"/>
+        <circle cx="180" cy="22" r="2" fill="#D59B8A"/>
+        <circle cx="95" cy="95" r="2" fill="#B88A3E"/>
+        <circle cx="268" cy="92" r="2" fill="#B88A3E"/>
+        <circle cx="132" cy="145" r="2.3" fill="#C69C53"/>
+        <circle cx="230" cy="142" r="2.3" fill="#C69C53"/>
+
+        <!-- Left Balloons Cluster -->
+        <path d="M55 95 Q75 145 110 175" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <path d="M40 135 Q70 165 108 180" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <path d="M85 65 Q95 125 115 170" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+
+        <ellipse cx="86" cy="52" rx="20" ry="25" transform="rotate(-14 86 52)" fill="url(#champagneBalloon)"/>
+        <ellipse cx="52" cy="84" rx="24" ry="30" transform="rotate(-22 52 84)" fill="url(#goldBalloon)"/>
+        <ellipse cx="38" cy="132" rx="21" ry="26" transform="rotate(-28 38 132)" fill="url(#champagneBalloon)"/>
+        <ellipse cx="76" cy="126" rx="18" ry="22" transform="rotate(-10 76 126)" fill="url(#goldBalloon)"/>
+
+        <!-- Right Balloons Cluster -->
+        <path d="M305 95 Q285 145 250 175" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <path d="M320 135 Q290 165 252 180" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+        <path d="M275 65 Q265 125 245 170" fill="none" stroke="#B9B2A4" stroke-width="0.9"/>
+
+        <ellipse cx="274" cy="52" rx="20" ry="25" transform="rotate(14 274 52)" fill="url(#champagneBalloon)"/>
+        <ellipse cx="308" cy="84" rx="24" ry="30" transform="rotate(22 308 84)" fill="url(#goldBalloon)"/>
+        <ellipse cx="322" cy="132" rx="21" ry="26" transform="rotate(28 322 132)" fill="url(#champagneBalloon)"/>
+        <ellipse cx="284" cy="126" rx="18" ry="22" transform="rotate(10 284 126)" fill="url(#goldBalloon)"/>
+
+        <!-- Center Typography: Happy BIRTHDAY -->
+        <text x="180" y="84" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="52" fill="url(#goldTextGrad)">Happy</text>
+        <text x="180" y="122" text-anchor="middle" font-family="'Playfair Display', serif" font-size="31" font-weight="500" letter-spacing="2" fill="none" stroke="#9E7735" stroke-width="1.2">BIRTHDAY</text>
+
+        <!-- Festive Gift Boxes Stack at Bottom Center -->
+        <!-- Left Gift -->
+        <rect x="122" y="168" width="38" height="36" rx="2" fill="#EBD8DF" stroke="#D3B5C0" stroke-width="1"/>
+        <rect x="138" y="168" width="6" height="36" fill="#C98A9B"/>
+        <rect x="122" y="183" width="38" height="6" fill="#C98A9B"/>
+        <!-- Right Gift -->
+        <rect x="200" y="170" width="38" height="34" rx="2" fill="#EFE4CE" stroke="#D7C39E" stroke-width="1"/>
+        <rect x="216" y="170" width="6" height="34" fill="#C69C53"/>
+        <rect x="200" y="184" width="38" height="6" fill="#C69C53"/>
+        <!-- Center Tall Gift -->
+        <rect x="155" y="156" width="50" height="48" rx="2" fill="#F8F5EE" stroke="#D5C8B0" stroke-width="1"/>
+        <rect x="176" y="156" width="8" height="48" fill="#D58A7E"/>
+        <rect x="155" y="176" width="50" height="8" fill="#D58A7E"/>
+        <!-- Ribbon Bow -->
+        <path d="M180 156 C168 144, 162 154, 178 156 C194 154, 188 144, 180 156 Z" fill="none" stroke="#D58A7E" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <!-- Invitation Details Section (Matching Reference Layout) -->
+    <div class="text-center px-2">
+      <p id="displayEventIntro" class="text-sm sm:text-base text-stone-600 font-normal mb-1">
+        אנו שמחים להזמינכם לחגיגת יום הולדת 60 של
+      </p>
+
+      <h1 id="displayEventTitle" class="font-display text-4xl sm:text-[42px] font-bold text-[#4A4E4C] tracking-tight leading-tight mb-3">
+        איריס קרני
+      </h1>
+
+      <!-- Date & Time -->
+      <div class="mb-4">
+        <p id="displayEventHebrewDate" class="text-sm sm:text-base text-stone-600">
+          ששש... זו מסיבת הפתעה! יום שני
         </p>
-
-        <!-- Date & Location Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-stone-700">
-          <div class="flex items-center gap-2 bg-stone-50 border border-stone-200/80 px-3.5 py-2 rounded-xl">
-            <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span id="displayEventDate" class="font-medium">יום שני, 28.12.2026</span>
-          </div>
-          <div class="flex items-center gap-2 bg-stone-50 border border-stone-200/80 px-3.5 py-2 rounded-xl">
-            <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span id="displayEventLocation" class="font-medium">מסעדת פאפוס בשרים, קלמן גבריאלוב 38, רחובות</span>
-          </div>
-        </div>
+        <p id="displayEventDate" class="font-display text-2xl sm:text-[26px] font-bold text-forest tracking-wide leading-snug" dir="ltr">
+          28-12-2026
+        </p>
+        <p id="displayEventTime" class="text-sm sm:text-base font-bold text-ink">
+          בשעה 19:30
+        </p>
       </div>
 
-      <!-- RSVP Form Section -->
-      <div id="rsvpFormContainer" class="p-6 sm:p-10">
-        <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-6" novalidate>
-
-          <!-- Attendance Status Selector -->
-          <div>
-            <label class="block text-sm font-semibold text-charcoal mb-2.5">האם תגיעו לחגוג איתנו?</label>
-            <div class="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                id="btnStatusYes"
-                onclick="selectAttendanceStatus('confirmed')"
-                class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 text-emerald-900 font-bold text-sm sm:text-base transition-all shadow-sm"
-              >
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                </svg>
-                <span>מגיע/ה בשמחה</span>
-              </button>
-              <button
-                type="button"
-                id="btnStatusNo"
-                onclick="selectAttendanceStatus('declined')"
-                class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all"
-              >
-                <svg class="w-5 h-5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                <span>לצערי לא אגיע</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Full Name Input -->
-          <div>
-            <label for="guestName" class="block text-sm font-semibold text-charcoal mb-1.5">
-              שם מלא <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <input
-                type="text"
-                id="guestName"
-                required
-                placeholder="לדוגמה: ישראל ישראלי"
-                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
-              />
-            </div>
-            <p id="nameError" class="hidden text-xs text-rose-600 mt-1.5 font-medium">נא להזין שם מלא (לפחות 2 תווים)</p>
-          </div>
-
-          <!-- Phone Number Input -->
-          <div>
-            <label for="guestPhone" class="block text-sm font-semibold text-charcoal mb-1.5">
-              טלפון נייד <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <input
-                type="tel"
-                id="guestPhone"
-                dir="ltr"
-                required
-                placeholder="050-0000000"
-                class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-right text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
-              />
-            </div>
-            <p id="phoneError" class="hidden text-xs text-rose-600 mt-1.5 font-medium">נא להזין מספר טלפון תקין (9–12 ספרות)</p>
-          </div>
-
-          <!-- Guest Count Stepper (Hidden when Declined) -->
-          <div id="guestCountWrapper" class="transition-all duration-200">
-            <label class="block text-sm font-semibold text-charcoal mb-2">
-              כמות מגיעים (כולל אותך)
-            </label>
-            <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-2xl p-2.5">
-              <button
-                type="button"
-                onclick="changeGuestCount(-1)"
-                aria-label="הפחת כמות"
-                class="w-11 h-11 rounded-xl bg-white border border-stone-200 text-charcoal hover:bg-stone-100 active:scale-95 flex items-center justify-center text-xl font-bold shadow-sm transition"
-              >
-                −
-              </button>
-              <div class="text-center">
-                <span id="guestCountDisplay" class="font-display text-2xl font-bold text-charcoal">1</span>
-                <span id="guestCountLabel" class="block text-xs text-stone-500">אורח יחיד</span>
-              </div>
-              <button
-                type="button"
-                onclick="changeGuestCount(1)"
-                aria-label="הוסף כמות"
-                class="w-11 h-11 rounded-xl bg-white border border-stone-200 text-charcoal hover:bg-stone-100 active:scale-95 flex items-center justify-center text-xl font-bold shadow-sm transition"
-              >
-                +
-              </button>
-            </div>
-            <!-- Quick Preset Chips -->
-            <div class="flex items-center gap-2 mt-2.5">
-              <span class="text-xs text-stone-500">בחירה מהירה:</span>
-              <button type="button" onclick="setGuestCount(1)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">1</button>
-              <button type="button" onclick="setGuestCount(2)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">זוג (2)</button>
-              <button type="button" onclick="setGuestCount(3)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">3</button>
-              <button type="button" onclick="setGuestCount(4)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">4</button>
-              <button type="button" onclick="setGuestCount(5)" class="px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-champagneLight text-stone-700 transition">5</button>
-            </div>
-          </div>
-
-          <!-- Optional Notes / Dietary Preferences -->
-          <div>
-            <label for="guestNotes" class="block text-sm font-semibold text-charcoal mb-1.5">
-              הערות / רגישויות למזון <span class="text-xs font-normal text-stone-400">(אופציונלי)</span>
-            </label>
-            <input
-              type="text"
-              id="guestNotes"
-              placeholder="צמחוני, טבעוני, ללא גלוטן, כיסא תינוק..."
-              class="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-stone-400 focus:border-champagne focus:ring-4 focus:ring-champagne/15 outline-none transition"
-            />
-          </div>
-
-          <!-- Submit Button -->
-          <button
-            id="rsvpSubmitBtn"
-            type="submit"
-            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-charcoal to-stone-800 hover:from-stone-800 hover:to-charcoal text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-charcoal/20 active:scale-[0.99] transition flex items-center justify-center gap-2"
-          >
-            <span>שליחת אישור הגעה</span>
-            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
-        </form>
+      <!-- Venue & Address -->
+      <div class="mb-4">
+        <p id="displayVenueName" class="text-base sm:text-lg font-bold text-forest">
+          מסעדת פאפוס בשרים
+        </p>
+        <p id="displayEventLocation" class="text-sm sm:text-base text-stone-600">
+          רח׳ קלמן גבריאלוב 38, רחובות
+        </p>
       </div>
 
-      <!-- Success Confirmation State (Shown after submission) -->
-      <div id="rsvpSuccessContainer" class="hidden p-8 sm:p-12 text-center animate-fade-up">
-        <div id="successIconCircle" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
-          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      <!-- Surprise Note & Closing Signature -->
+      <p id="displayEventSubtitle" class="text-xs sm:text-sm text-stone-500 max-w-xs mx-auto leading-relaxed mb-4">
+        האירוע הינו מסיבת הפתעה לאיריס — נא לשמור בסוד ולהגיע בזמן!
+      </p>
+
+      <div class="mb-7">
+        <p class="text-sm sm:text-base text-stone-600">נשמח לראותכם</p>
+        <p id="displayHostSignature" class="text-base sm:text-lg font-bold text-ink">משפחת קרני</p>
+      </div>
+
+      <!-- "אנא אשרו השתתפותכם" Section Header -->
+      <div class="mb-6">
+        <span class="inline-block font-display text-lg sm:text-xl font-bold text-forest border-b-2 border-forest pb-0.5">
+          אנא אשרו השתתפותכם
+        </span>
+        <div class="flex justify-center mt-1 text-forest">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
           </svg>
-        </div>
-        <h2 id="successTitle" class="font-display text-2xl font-bold text-charcoal mb-2">תודה רבה, אישור ההגעה נקלט!</h2>
-        <p id="successSummary" class="text-stone-600 text-sm sm:text-base max-w-sm mx-auto mb-8 leading-relaxed"></p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            onclick="resetRsvpForm()"
-            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-50 font-semibold text-sm transition"
-          >
-            עדכון פרטים / שליחה נוספת
-          </button>
-          <button
-            onclick="switchTab('producer')"
-            class="admin-only hidden w-full sm:w-auto px-5 py-2.5 rounded-xl bg-champagneLight hover:bg-champagne/25 text-champagneDark font-semibold text-sm transition"
-          >
-            צפייה ברשימת המוזמנים (מפיק)
-          </button>
         </div>
       </div>
     </div>
 
-    <!-- Subtle Share Link Helper for Organizer (Admin Only) -->
-    <div class="admin-only hidden mt-6 text-center">
+    <!-- ===================================================================== -->
+    <!-- RSVP FORM (Classic Clean Underline Inputs & Checkbox Style)           -->
+    <!-- ===================================================================== -->
+    <div id="rsvpFormContainer" class="px-2 sm:px-4">
+      <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-6" novalidate>
+
+        <!-- Full Name -->
+        <div>
+          <label for="guestName" class="block text-sm font-bold text-ink mb-1">
+            שם מלא
+          </label>
+          <input
+            type="text"
+            id="guestName"
+            required
+            placeholder="הקלידו שם מלא"
+            class="underline-input w-full py-2 text-base text-ink placeholder:text-stone-400"
+          />
+          <p id="nameError" class="hidden text-xs text-rose-600 mt-1 font-semibold">יש למלא שם מלא</p>
+        </div>
+
+        <!-- Mobile Phone -->
+        <div>
+          <label for="guestPhone" class="block text-sm font-bold text-ink mb-1">
+            טלפון נייד
+          </label>
+          <input
+            type="tel"
+            id="guestPhone"
+            dir="ltr"
+            required
+            placeholder="050-0000000"
+            class="underline-input w-full py-2 text-base text-right text-ink placeholder:text-stone-400"
+          />
+          <p id="phoneError" class="hidden text-xs text-rose-600 mt-1 text-center font-semibold">יש למלא מספר טלפון תקין</p>
+        </div>
+
+        <!-- Attendance Row: מגיעים? כן / לא -->
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-sm sm:text-base font-bold text-ink">מגיעים?</span>
+
+          <div class="flex items-center gap-6">
+            <!-- Yes Option -->
+            <button
+              type="button"
+              id="btnStatusYes"
+              onclick="selectAttendanceStatus('confirmed')"
+              class="flex flex-col items-center gap-1 text-forest font-bold transition"
+            >
+              <span id="boxYes" class="w-6 h-6 rounded border-2 border-forest bg-forest/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-sm">כן</span>
+            </button>
+
+            <div class="h-9 border-r border-dashed border-stone-400"></div>
+
+            <!-- No Option -->
+            <button
+              type="button"
+              id="btnStatusNo"
+              onclick="selectAttendanceStatus('declined')"
+              class="flex flex-col items-center gap-1 text-stone-500 font-semibold transition"
+            >
+              <span id="boxNo" class="w-6 h-6 rounded border-2 border-stone-400 bg-transparent flex items-center justify-center">
+              </span>
+              <span class="text-sm">לא</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Count Row: כמה אתם? (+) 1 (-) -->
+        <div id="guestCountWrapper" class="flex items-center justify-between pt-1 transition-all">
+          <span class="text-sm sm:text-base font-bold text-ink">כמה אתם?</span>
+
+          <div class="flex items-center gap-5">
+            <button
+              type="button"
+              onclick="changeGuestCount(1)"
+              aria-label="הוסף אורח"
+              class="w-7 h-7 rounded-full bg-forest hover:bg-forestDark text-white flex items-center justify-center text-base font-bold shadow-xs active:scale-95 transition"
+            >
+              +
+            </button>
+            <span id="guestCountDisplay" class="font-display text-xl font-bold text-ink min-w-[24px] text-center">1</span>
+            <button
+              type="button"
+              onclick="changeGuestCount(-1)"
+              aria-label="הפחת אורח"
+              class="w-7 h-7 rounded-full bg-forest hover:bg-forestDark text-white flex items-center justify-center text-base font-bold shadow-xs active:scale-95 transition"
+            >
+              −
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Notes / Dietary Preferences -->
+        <div>
+          <label for="guestNotes" class="block text-xs font-semibold text-stone-500 mb-1">
+            הערות / רגישויות למזון <span class="font-normal">(אופציונלי)</span>
+          </label>
+          <input
+            type="text"
+            id="guestNotes"
+            placeholder="צמחוני, ללא גלוטן, כיסא תינוק..."
+            class="underline-input w-full py-1.5 text-sm text-ink placeholder:text-stone-400"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-3 flex justify-center">
+          <button
+            id="rsvpSubmitBtn"
+            type="submit"
+            class="w-48 py-3 px-6 rounded-md bg-forest hover:bg-forestDark text-white font-display font-bold text-base shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <span>שליחה</span>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success Confirmation State -->
+    <div id="rsvpSuccessContainer" class="hidden py-8 px-4 text-center animate-fade-up">
+      <div id="successIconCircle" class="w-14 h-14 rounded-full bg-forestLight text-forest flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 id="successTitle" class="font-display text-xl font-bold text-forest mb-2">תודה רבה, אישור ההגעה נקלט!</h2>
+      <p id="successSummary" class="text-stone-600 text-sm max-w-xs mx-auto mb-6 leading-relaxed"></p>
+
+      <button
+        onclick="resetRsvpForm()"
+        class="px-5 py-2 rounded-md border border-forest text-forest hover:bg-forestLight font-semibold text-sm transition"
+      >
+        עדכון פרטים / שליחה נוספת
+      </button>
+    </div>
+
+    <!-- Bottom Action Buttons: נווט (Waze) & צור קשר -->
+    <div class="mt-8 pt-2 px-2 sm:px-4 grid grid-cols-2 gap-3">
+      <a
+        id="wazeNavLink"
+        href="https://waze.com/ul?q=%D7%A7%D7%9C%D7%9E%D7%9F%20%D7%92%D7%91%D7%A8%D7%99%D7%90%D7%9C%D7%95%D7%91%2038%20%D7%A8%D7%97%D7%95%D7%91%D7%95%D7%AA&navigate=yes"
+        target="_blank"
+        rel="noopener"
+        class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-md border border-dashed border-forest/60 bg-white/60 hover:bg-white text-forest font-bold text-sm transition"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+        </svg>
+        <span>נווט (Waze)</span>
+      </a>
+
+      <button
+        type="button"
+        onclick="shareOrContact()"
+        class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-md border border-dashed border-forest/60 bg-white/60 hover:bg-white text-forest font-bold text-sm transition"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+        </svg>
+        <span>שתף הזמנה</span>
+      </button>
+    </div>
+
+    <!-- Admin Quick Share Helper -->
+    <div class="admin-only hidden mt-5 text-center">
       <button
         onclick="copyShareLink()"
-        class="inline-flex items-center gap-2 text-xs text-stone-500 hover:text-charcoal bg-white/70 border border-stone-200/80 px-4 py-2 rounded-full shadow-sm transition"
+        class="inline-flex items-center gap-2 text-xs text-stone-600 hover:text-forest bg-white/80 border border-stone-300 px-4 py-1.5 rounded-full transition"
       >
-        <svg class="w-3.5 h-3.5 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-        </svg>
-        <span id="copyLinkLabel">העתק קישור לשליחה למוזמנים</span>
+        <span>העתק קישור לשליחה למוזמנים</span>
       </button>
     </div>
   </main>
@@ -328,26 +438,26 @@
   <!-- OWNER LOGIN (only reachable via /admin)                               -->
   <!-- ===================================================================== -->
   <section id="loginView" class="hidden max-w-sm mx-auto px-4 py-16 animate-fade-up">
-    <div class="glass-card rounded-3xl shadow-sm border border-stone-200/80 p-8">
-      <div class="w-12 h-12 rounded-2xl bg-charcoal text-champagne flex items-center justify-center mx-auto mb-4">
+    <div class="bg-white/95 rounded-3xl shadow-sm border border-stone-200 p-8">
+      <div class="w-12 h-12 rounded-2xl bg-forest text-white flex items-center justify-center mx-auto mb-4">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
-      <h1 class="font-display text-xl font-bold text-charcoal text-center mb-1">כניסה לניהול מוזמנים</h1>
-      <p class="text-sm text-stone-500 text-center mb-6">אזור זה מיועד למארגני המסיבה בלבד</p>
+      <h1 class="font-display text-xl font-bold text-ink text-center mb-1">כניסה לניהול מוזמנים</h1>
+      <p class="text-sm text-stone-500 text-center mb-6">אזור זה מיועד למשפחת קרני בלבד</p>
       <form onsubmit="handleAdminLogin(event)" class="space-y-4">
         <input
           type="password"
           id="adminPasswordInput"
           autocomplete="current-password"
           placeholder="סיסמת ניהול"
-          class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none"
+          class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none"
         />
         <p id="loginError" class="hidden text-xs text-rose-600 font-medium"></p>
-        <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-sm font-semibold transition">כניסה</button>
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-forest hover:bg-forestDark text-white text-sm font-semibold transition">כניסה</button>
       </form>
-      <a href="/" class="block text-center text-xs text-stone-500 hover:text-charcoal mt-5">חזרה לדף אישור ההגעה</a>
+      <a href="/" class="block text-center text-xs text-stone-500 hover:text-ink mt-5">חזרה להזמנה</a>
     </div>
   </section>
 
@@ -356,16 +466,15 @@
   <!-- ===================================================================== -->
   <section id="producerView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-fade-up">
 
-    <!-- Dashboard Top Header & Actions -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal">סטטוס אישורי הגעה</h2>
-        <p class="text-sm text-stone-500 mt-0.5">מעקב בזמן אמת אחרי מי שאישר, מי שלא מגיע ומי שטרם ענה</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">סטטוס אישורי הגעה — איריס קרני בת 60</h2>
+        <p class="text-sm text-stone-600 mt-0.5">מעקב בזמן אמת אחרי מי שאישר, מי שלא מגיע ומי שטרם ענה</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           onclick="openAddGuestModal()"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-sm font-semibold shadow-sm transition"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-white text-sm font-semibold shadow-xs transition"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -374,9 +483,9 @@
         </button>
         <button
           onclick="exportToCSV()"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-charcoal text-sm font-semibold shadow-sm transition"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-ink text-sm font-semibold shadow-xs transition"
         >
-          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
           <span>ייצוא לאקסל (CSV)</span>
@@ -386,120 +495,66 @@
 
     <!-- KPI Summary Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
-      <!-- Confirmed Total People -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-emerald-500">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-semibold text-stone-500">סה״כ מגיעים (אנשים)</span>
-          <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </span>
-        </div>
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-stone-200 border-r-4 border-r-emerald-600">
+        <span class="text-xs font-semibold text-stone-500 block mb-1">סה״כ מגיעים (אנשים)</span>
         <div id="statConfirmedHeads" class="font-display text-3xl font-bold text-emerald-700">0</div>
         <p id="statConfirmedInvites" class="text-xs text-stone-500 mt-1">מתוך 0 אישורים</p>
       </div>
 
-      <!-- Pending / Not Responded Yet -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-amber-400">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-semibold text-stone-500">טרם אישרו (ממתינים)</span>
-          <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-        </div>
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-stone-200 border-r-4 border-r-amber-400">
+        <span class="text-xs font-semibold text-stone-500 block mb-1">טרם אישרו (ממתינים)</span>
         <div id="statPendingCount" class="font-display text-3xl font-bold text-amber-600">0</div>
         <p class="text-xs text-stone-500 mt-1">מוזמנים שעדיין לא ענו</p>
       </div>
 
-      <!-- Declined -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-rose-500">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-semibold text-stone-500">לא מגיעים</span>
-          <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-        </div>
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-stone-200 border-r-4 border-r-rose-500">
+        <span class="text-xs font-semibold text-stone-500 block mb-1">לא מגיעים</span>
         <div id="statDeclinedCount" class="font-display text-3xl font-bold text-rose-600">0</div>
         <p class="text-xs text-stone-500 mt-1">הודיעו שלא יגיעו</p>
       </div>
 
-      <!-- Response Rate -->
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-champagne">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-semibold text-stone-500">אחוז מענה</span>
-          <span class="w-7 h-7 rounded-lg bg-champagneLight text-champagneDark flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-          </span>
-        </div>
-        <div id="statResponseRate" class="font-display text-3xl font-bold text-charcoal">0%</div>
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-stone-200 border-r-4 border-r-forest">
+        <span class="text-xs font-semibold text-stone-500 block mb-1">אחוז מענה</span>
+        <div id="statResponseRate" class="font-display text-3xl font-bold text-ink">0%</div>
         <div class="w-full bg-stone-200 rounded-full h-1.5 mt-2 overflow-hidden">
-          <div id="responseProgressBar" class="bg-champagne h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="responseProgressBar" class="bg-forest h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
     </div>
 
     <!-- Filter Tabs & Search Bar -->
-    <div class="glass-card rounded-3xl shadow-sm overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-stone-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Status Filter Pills -->
+    <div class="bg-white/95 rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-1.5" role="tablist">
-          <button
-            onclick="setFilter('all')"
-            data-filter="all"
-            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white transition"
-          >
+          <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition">
             הכל (<span id="countAll">0</span>)
           </button>
-          <button
-            onclick="setFilter('confirmed')"
-            data-filter="confirmed"
-            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
-          >
+          <button onclick="setFilter('confirmed')" data-filter="confirmed" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition">
             אישרו הגעה (<span id="countConfirmed">0</span>)
           </button>
-          <button
-            onclick="setFilter('pending')"
-            data-filter="pending"
-            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
-          >
+          <button onclick="setFilter('pending')" data-filter="pending" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition">
             טרם אישרו (<span id="countPending">0</span>)
           </button>
-          <button
-            onclick="setFilter('declined')"
-            data-filter="declined"
-            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition"
-          >
+          <button onclick="setFilter('declined')" data-filter="declined" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition">
             לא מגיעים (<span id="countDeclined">0</span>)
           </button>
         </div>
 
-        <!-- Search Box -->
         <div class="relative w-full md:w-64">
-          <svg class="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
           <input
             type="text"
             id="searchInput"
             oninput="renderGuestTable()"
             placeholder="חיפוש לפי שם או טלפון..."
-            class="w-full rounded-xl border border-stone-200 bg-stone-50/70 focus:bg-white pr-10 pl-3 py-2 text-sm text-charcoal placeholder:text-stone-400 focus:border-champagne outline-none transition"
+            class="w-full rounded-xl border border-stone-200 bg-stone-50/70 focus:bg-white px-3.5 py-2 text-sm text-ink placeholder:text-stone-400 focus:border-forest outline-none transition"
           />
         </div>
       </div>
 
-      <!-- Guests Table -->
       <div class="overflow-x-auto">
         <table class="w-full text-right border-collapse">
           <thead>
-            <tr class="bg-stone-50/90 border-b border-stone-200/80 text-xs font-semibold text-stone-500">
+            <tr class="bg-stone-50 border-b border-stone-200 text-xs font-semibold text-stone-500">
               <th class="py-3.5 px-4 sm:px-6">שם המוזמן</th>
               <th class="py-3.5 px-4">טלפון</th>
               <th class="py-3.5 px-4">סטטוס</th>
@@ -508,13 +563,10 @@
               <th class="py-3.5 px-4 text-left">פעולות</th>
             </tr>
           </thead>
-          <tbody id="guestTableBody" class="divide-y divide-stone-100 text-sm">
-            <!-- Populated dynamically via JS -->
-          </tbody>
+          <tbody id="guestTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
         </table>
       </div>
 
-      <!-- Empty State -->
       <div id="emptyTableState" class="hidden py-12 px-4 text-center">
         <p class="text-stone-500 font-medium text-sm">לא נמצאו מוזמנים התואמים לסינון הנוכחי.</p>
       </div>
@@ -524,56 +576,48 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: EDIT EVENT DETAILS                                           -->
   <!-- ===================================================================== -->
-  <div id="editEventModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="editEventModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-5">
-        <h3 class="font-display text-xl font-bold text-charcoal">עריכת פרטי האירוע</h3>
-        <button onclick="closeEventModal()" class="text-stone-400 hover:text-charcoal p-1">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <h3 class="font-display text-xl font-bold text-ink">עריכת פרטי ההזמנה</h3>
+        <button onclick="closeEventModal()" class="text-stone-400 hover:text-ink p-1">✕</button>
       </div>
       <form onsubmit="saveEventDetails(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">שם האירוע</label>
-          <input type="text" id="inputEventTitle" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">שם בעל/ת השמחה</label>
+          <input type="text" id="inputEventTitle" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">תיאור קצר / ברכה לאורחים</label>
-          <textarea id="inputEventSubtitle" rows="2" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none"></textarea>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">הערת פרטים / הפתעה</label>
+          <textarea id="inputEventSubtitle" rows="2" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none"></textarea>
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">תאריך ושעה</label>
-          <input type="text" id="inputEventDate" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+          <input type="text" id="inputEventDate" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">מיקום האירוע</label>
-          <input type="text" id="inputEventLocation" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none" />
+          <label class="block text-xs font-semibold text-stone-600 mb-1">מקום וכתובת</label>
+          <input type="text" id="inputEventLocation" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none" />
         </div>
         <div class="flex items-center justify-end gap-2 pt-3">
           <button type="button" onclick="closeEventModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">ביטול</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white hover:bg-stone-800">שמירת שינויים</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest text-white hover:bg-forestDark">שמירת שינויים</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: ADD INVITED GUESTS (TO TRACK WHO HAS NOT RESPONDED YET)      -->
+  <!-- MODAL 2: ADD INVITED GUESTS                                           -->
   <!-- ===================================================================== -->
-  <div id="addGuestModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="addGuestModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="font-display text-xl font-bold text-charcoal">הוספת מוזמנים לרשימה</h3>
-        <button onclick="closeAddGuestModal()" class="text-stone-400 hover:text-charcoal p-1">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <h3 class="font-display text-xl font-bold text-ink">הוספת מוזמנים לרשימה</h3>
+        <button onclick="closeAddGuestModal()" class="text-stone-400 hover:text-ink p-1">✕</button>
       </div>
       <p class="text-xs text-stone-500 mb-4 leading-relaxed">
-        הוסף מוזמנים בסטטוס <strong>"טרם אישרו"</strong>. ברגע שמוזמן ימלא את דף הנחיתה עם מספר הטלפון או השם שלו, המערכת תעדכן את הסטטוס שלו אוטומטית.
+        הוסף מוזמנים בסטטוס <strong>"טרם אישרו"</strong>. ברגע שמוזמן ימלא את ההזמנה עם מספר הטלפון או השם שלו, המערכת תעדכן את הסטטוס שלו אוטומטית.
       </p>
       <form onsubmit="handleAddInvitedGuests(event)" class="space-y-4">
         <div>
@@ -584,37 +628,35 @@
             id="bulkGuestsInput"
             rows="5"
             required
-            placeholder="דנה לוי, 050-1234567&#10;יוסי כהן, 052-7654321&#10;משפחת אברהמי, 054-9876543"
-            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-champagne outline-none leading-relaxed"
+            placeholder="דנה לוי, 050-1234567
+יוסי כהן, 052-7654321"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-forest outline-none leading-relaxed"
           ></textarea>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddGuestModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">ביטול</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white hover:bg-stone-800">הוסף לרשימת המעקב</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest text-white hover:bg-forestDark">הוסף לרשימת המעקב</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-2xl shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-forestDark text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-2xl shadow-xl"></div>
 
   <!-- ===================================================================== -->
   <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
   <!-- ===================================================================== -->
   <script>
-    // Owner session token (only the owner, after logging in at /admin, has one)
     const ADMIN_TOKEN_KEY = 'rsvp_admin_token_v1';
 
-    // Fallback event details shown until the server responds
     const DEFAULT_EVENT = {
-      title: 'מסיבת הפתעה לבדיקה קרני - חוגגים 60!',
-      subtitle: 'ששש... זו הפתעה! נשמח לראותכם חוגגים איתנו ערב מרגש ושמח לכבוד יום הולדתה ה-60 של אמא שלנו האהובה, בדיקה קרני.',
-      date: 'יום שני, 28.12.2026',
-      location: 'מסעדת פאפוס בשרים, קלמן גבריאלוב 38, רחובות'
+      title: 'איריס קרני',
+      subtitle: 'האירוע הינו מסיבת הפתעה לאיריס — נא לשמור בסוד ולהגיע בזמן!',
+      date: '28-12-2026 | בשעה 19:30',
+      location: 'מסעדת פאפוס בשרים, רח׳ קלמן גבריאלוב 38, רחובות'
     };
 
-    // Application State
     let eventDetails = { ...DEFAULT_EVENT };
     let guests = [];
     let currentAttendanceStatus = 'confirmed';
@@ -623,7 +665,6 @@
     let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
     const isAdminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
 
-    // Initialize App on Load
     window.addEventListener('DOMContentLoaded', async () => {
       renderEventDetails();
       updateGuestCountUI();
@@ -639,7 +680,6 @@
       }
     });
 
-    // Small fetch helper that attaches the owner token when present
     async function api(path, options = {}) {
       const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
       if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
@@ -681,7 +721,6 @@
       }
     }
 
-    // Show or hide every management control depending on whether the owner is logged in
     function applyAdminVisibility() {
       document.querySelectorAll('.admin-only').forEach(el => {
         el.classList.toggle('hidden', !adminToken);
@@ -732,7 +771,6 @@
         switchTab('producer');
         showToast('ברוך/ה הבא/ה לניהול המוזמנים');
       } catch (err) {
-        console.error('Login error:', err);
         errorEl.textContent = 'שגיאת תקשורת, נסו שוב';
         errorEl.classList.remove('hidden');
       } finally {
@@ -746,12 +784,10 @@
       if (isAdminRoute) history.replaceState(null, '', '/');
     }
 
-    // Public RSVP link (never the /admin address)
     function publicLink() {
       return window.location.origin + '/';
     }
 
-    // Switch between Guest RSVP Landing Page and Producer Dashboard
     function switchTab(tabName) {
       if (tabName === 'producer' && !adminToken) {
         showLoginView();
@@ -765,37 +801,51 @@
       if (tabName === 'guest') {
         guestView.classList.remove('hidden');
         producerView.classList.add('hidden');
-        tabGuestBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm';
-        tabProducerBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all flex items-center gap-2';
+        tabGuestBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-forest shadow-xs';
+        tabProducerBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition-all flex items-center gap-1.5';
       } else {
         guestView.classList.add('hidden');
         producerView.classList.remove('hidden');
-        tabProducerBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm flex items-center gap-2';
-        tabGuestBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-charcoal transition-all';
+        tabProducerBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-forest shadow-xs flex items-center gap-1.5';
+        tabGuestBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-ink transition-all';
         refreshDashboard();
       }
     }
 
-    // Select Coming / Not Coming on Guest Form
     function selectAttendanceStatus(status) {
       currentAttendanceStatus = status;
       const btnYes = document.getElementById('btnStatusYes');
       const btnNo = document.getElementById('btnStatusNo');
+      const boxYes = document.getElementById('boxYes');
+      const boxNo = document.getElementById('boxNo');
       const countWrapper = document.getElementById('guestCountWrapper');
 
+      const checkSvg = `<svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>`;
+
       if (status === 'confirmed') {
-        btnYes.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/80 text-emerald-900 font-bold text-sm sm:text-base transition-all shadow-sm';
-        btnNo.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all';
+        btnYes.className = 'flex flex-col items-center gap-1 text-forest font-bold transition';
+        boxYes.className = 'w-6 h-6 rounded border-2 border-forest bg-forest/10 flex items-center justify-center';
+        boxYes.innerHTML = checkSvg;
+
+        btnNo.className = 'flex flex-col items-center gap-1 text-stone-500 font-semibold transition';
+        boxNo.className = 'w-6 h-6 rounded border-2 border-stone-400 bg-transparent flex items-center justify-center';
+        boxNo.innerHTML = '';
+
         countWrapper.classList.remove('hidden');
         if (currentGuestCount < 1) setGuestCount(1);
       } else {
-        btnNo.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-rose-500 bg-rose-50/80 text-rose-900 font-bold text-sm sm:text-base transition-all shadow-sm';
-        btnYes.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl border-2 border-stone-200 bg-white text-stone-600 hover:border-stone-300 font-semibold text-sm sm:text-base transition-all';
+        btnNo.className = 'flex flex-col items-center gap-1 text-rose-700 font-bold transition';
+        boxNo.className = 'w-6 h-6 rounded border-2 border-rose-600 bg-rose-50 flex items-center justify-center';
+        boxNo.innerHTML = `<svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>`;
+
+        btnYes.className = 'flex flex-col items-center gap-1 text-stone-500 font-semibold transition';
+        boxYes.className = 'w-6 h-6 rounded border-2 border-stone-400 bg-transparent flex items-center justify-center';
+        boxYes.innerHTML = '';
+
         countWrapper.classList.add('hidden');
       }
     }
 
-    // Guest Count Controls
     function changeGuestCount(delta) {
       const next = Math.min(20, Math.max(1, currentGuestCount + delta));
       setGuestCount(next);
@@ -808,17 +858,8 @@
 
     function updateGuestCountUI() {
       document.getElementById('guestCountDisplay').textContent = currentGuestCount;
-      const label = document.getElementById('guestCountLabel');
-      if (currentGuestCount === 1) {
-        label.textContent = 'אורח יחיד';
-      } else if (currentGuestCount === 2) {
-        label.textContent = 'זוג (2 אורחים)';
-      } else {
-        label.textContent = `${currentGuestCount} אורחים`;
-      }
     }
 
-    // Handle Guest RSVP Form Submission
     async function handleRsvpSubmit(event) {
       event.preventDefault();
 
@@ -873,22 +914,16 @@
       }
     }
 
-    // Show Instant Confirmation Screen
     function showRsvpConfirmation(name, status, count) {
       document.getElementById('rsvpFormContainer').classList.add('hidden');
       const successBox = document.getElementById('rsvpSuccessContainer');
-      const iconCircle = document.getElementById('successIconCircle');
       const titleEl = document.getElementById('successTitle');
       const summaryEl = document.getElementById('successSummary');
 
       if (status === 'confirmed') {
-        iconCircle.className = 'w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5';
-        iconCircle.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>`;
         titleEl.textContent = `איזה כיף ${name}, מחכים לחגוג איתך!`;
-        summaryEl.textContent = `אישור ההגעה שלך עבור ${count === 1 ? 'אורח אחד' : count + ' אורחים'} נקלט בהצלחה. זכרו — זו מסיבת הפתעה לבדיקה!`;
+        summaryEl.textContent = `אישור ההגעה שלך עבור ${count === 1 ? 'אורח אחד' : count + ' אורחים'} נקלט בהצלחה. זכרו — זו מסיבת הפתעה לאיריס!`;
       } else {
-        iconCircle.className = 'w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mx-auto mb-5';
-        iconCircle.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
         titleEl.textContent = `תודה שעדכנת אותנו, ${name}`;
         summaryEl.textContent = 'העדכון שלך שלא תוכל/י להגיע נרשם. נתראה בשמחות הבאות!';
       }
@@ -904,7 +939,6 @@
       document.getElementById('rsvpFormContainer').classList.remove('hidden');
     }
 
-    // Refresh Dashboard KPIs, Filter Counts, and Table
     function refreshDashboard() {
       const confirmedList = guests.filter(g => g.status === 'confirmed');
       const declinedList = guests.filter(g => g.status === 'declined');
@@ -914,7 +948,6 @@
       const totalResponded = confirmedList.length + declinedList.length;
       const responseRate = guests.length > 0 ? Math.round((totalResponded / guests.length) * 100) : 0;
 
-      // Update Top Cards
       document.getElementById('statConfirmedHeads').textContent = totalConfirmedHeads;
       document.getElementById('statConfirmedInvites').textContent = `מתוך ${confirmedList.length} אישורים`;
       document.getElementById('statPendingCount').textContent = pendingList.length;
@@ -922,7 +955,6 @@
       document.getElementById('statResponseRate').textContent = `${responseRate}%`;
       document.getElementById('responseProgressBar').style.width = `${responseRate}%`;
 
-      // Update Nav & Filter Badges
       document.getElementById('navBadgeCount').textContent = totalConfirmedHeads;
       document.getElementById('countAll').textContent = guests.length;
       document.getElementById('countConfirmed').textContent = confirmedList.length;
@@ -936,7 +968,7 @@
       currentFilter = filter;
       document.querySelectorAll('.filter-pill').forEach(btn => {
         if (btn.dataset.filter === filter) {
-          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white transition';
+          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition';
         } else {
           btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200/70 transition';
         }
@@ -969,44 +1001,28 @@
         .map(guest => {
           let badgeHtml = '';
           if (guest.status === 'confirmed') {
-            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>אישר הגעה
-            </span>`;
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">אישר הגעה</span>`;
           } else if (guest.status === 'declined') {
-            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>לא מגיע
-            </span>`;
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">לא מגיע</span>`;
           } else {
-            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>טרם אישר
-            </span>`;
+            badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">טרם אישר</span>`;
           }
 
           const whatsappBtn = guest.phone
-            ? `<button onclick="sendWhatsAppReminder('${escapeHtml(guest.name)}', '${escapeHtml(guest.phone)}')" title="שלח הודעה ב-WhatsApp" class="p-2 rounded-lg text-emerald-600 hover:bg-emerald-50 transition">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-              </button>`
+            ? `<button onclick="sendWhatsAppReminder('${escapeHtml(guest.name)}', '${escapeHtml(guest.phone)}')" title="שלח הודעה ב-WhatsApp" class="p-2 rounded-lg text-emerald-600 hover:bg-emerald-50 transition">WhatsApp</button>`
             : '';
 
           return `
             <tr class="hover:bg-stone-50/80 transition">
-              <td class="py-3.5 px-4 sm:px-6 font-semibold text-charcoal">${escapeHtml(guest.name)}</td>
+              <td class="py-3.5 px-4 sm:px-6 font-semibold text-ink">${escapeHtml(guest.name)}</td>
               <td class="py-3.5 px-4 text-stone-600 font-mono text-xs sm:text-sm" dir="ltr">${escapeHtml(guest.phone || '—')}</td>
               <td class="py-3.5 px-4">${badgeHtml}</td>
-              <td class="py-3.5 px-4 text-center font-display font-bold text-charcoal">
-                ${guest.status === 'confirmed' ? guest.count : '—'}
-              </td>
-              <td class="py-3.5 px-4 text-xs text-stone-500 hidden md:table-cell max-w-[200px] truncate" title="${escapeHtml(guest.notes || '')}">
-                ${escapeHtml(guest.notes || '—')}
-              </td>
+              <td class="py-3.5 px-4 text-center font-display font-bold text-ink">${guest.status === 'confirmed' ? guest.count : '—'}</td>
+              <td class="py-3.5 px-4 text-xs text-stone-500 hidden md:table-cell max-w-[200px] truncate">${escapeHtml(guest.notes || '—')}</td>
               <td class="py-3.5 px-4 text-left whitespace-nowrap">
                 <div class="inline-flex items-center gap-1">
                   ${whatsappBtn}
-                  <button onclick="deleteGuest(${Number(guest.id)})" title="הסר מהרשימה" class="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                  </button>
+                  <button onclick="deleteGuest(${Number(guest.id)})" title="הסר מהרשימה" class="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition">✕</button>
                 </div>
               </td>
             </tr>
@@ -1015,7 +1031,6 @@
         .join('');
     }
 
-    // Delete Guest Record
     async function deleteGuest(id) {
       const res = await api('/api/admin/guests?id=' + encodeURIComponent(id), { method: 'DELETE' });
       if (!res.ok) return showToast('המחיקה נכשלה, נסו שוב');
@@ -1024,25 +1039,17 @@
       showToast('המוזמן הוסר מהרשימה');
     }
 
-    // WhatsApp Reminder Link
     function sendWhatsAppReminder(name, phone) {
       let digits = phone.replace(/\D/g, '');
-      if (digits.startsWith('0')) {
-        digits = '972' + digits.substring(1);
-      }
+      if (digits.startsWith('0')) digits = '972' + digits.substring(1);
       const message = encodeURIComponent(
-        `היי ${name}! נשמח מאוד לראותך ב-${eventDetails.title} (${eventDetails.date}) ב${eventDetails.location}. נשמח אם תוכל/י לאשר הגעה בקישור: ${publicLink()}`
+        `היי ${name}! נשמח לראותך במסיבת ההפתעה ליום הולדת 60 של איריס קרני (28.12.2026 בשעה 19:30, מסעדת פאפוס בשרים רחובות). לאישור הגעה: ${publicLink()}`
       );
       window.open(`https://wa.me/${digits}?text=${message}`, '_blank', 'noopener');
     }
 
-    // Export Guest List to UTF-8 CSV (Excel-friendly)
     function exportToCSV() {
-      const statusMap = {
-        confirmed: 'אישר הגעה',
-        declined: 'לא מגיע',
-        pending: 'טרם אישר'
-      };
+      const statusMap = { confirmed: 'אישר הגעה', declined: 'לא מגיע', pending: 'טרם אישר' };
       const headers = ['שם מלא', 'טלפון', 'סטטוס', 'כמות מגיעים', 'הערות', 'תאריך עדכון'];
       const rows = guests.map(g => [
         `"${(g.name || '').replace(/"/g, '""')}"`,
@@ -1052,7 +1059,6 @@
         `"${(g.notes || '').replace(/"/g, '""')}"`,
         `"${g.updatedAt || ''}"`
       ]);
-
       const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -1066,13 +1072,36 @@
       showToast('קובץ האקסל (CSV) ירד בהצלחה');
     }
 
-    // Event Details Modal Controls
     function renderEventDetails() {
-      document.getElementById('navEventName').textContent = eventDetails.title;
-      document.getElementById('displayEventTitle').textContent = eventDetails.title;
-      document.getElementById('displayEventSubtitle').textContent = eventDetails.subtitle;
-      document.getElementById('displayEventDate').textContent = eventDetails.date;
-      document.getElementById('displayEventLocation').textContent = eventDetails.location;
+      if (eventDetails.title) {
+        const cleanName = eventDetails.title.replace(/מסיבת הפתעה ל| - חוגגים 60!?/g, '').trim();
+        document.getElementById('displayEventTitle').textContent = cleanName || 'איריס קרני';
+      }
+      if (eventDetails.subtitle) {
+        document.getElementById('displayEventSubtitle').textContent = eventDetails.subtitle;
+      }
+      if (eventDetails.date) {
+        const parts = eventDetails.date.split('|');
+        if (parts.length === 2) {
+          document.getElementById('displayEventDate').textContent = parts[0].trim();
+          document.getElementById('displayEventTime').textContent = parts[1].trim();
+        } else {
+          document.getElementById('displayEventDate').textContent = eventDetails.date;
+        }
+      }
+      if (eventDetails.location) {
+        const locParts = eventDetails.location.split(',');
+        if (locParts.length >= 2) {
+          document.getElementById('displayVenueName').textContent = locParts[0].trim();
+          document.getElementById('displayEventLocation').textContent = locParts.slice(1).join(',').trim();
+        } else {
+          document.getElementById('displayEventLocation').textContent = eventDetails.location;
+        }
+        const wazeEl = document.getElementById('wazeNavLink');
+        if (wazeEl) {
+          wazeEl.href = `https://waze.com/ul?q=${encodeURIComponent(eventDetails.location)}&navigate=yes`;
+        }
+      }
     }
 
     function openEventModal() {
@@ -1103,7 +1132,6 @@
       showToast('פרטי האירוע עודכנו בהצלחה');
     }
 
-    // Bulk Add Invited Guests Modal Controls
     function openAddGuestModal() {
       document.getElementById('bulkGuestsInput').value = '';
       document.getElementById('addGuestModal').classList.remove('hidden');
@@ -1136,7 +1164,6 @@
       showToast(`נוספו ${added} מוזמנים לרשימת המעקב`);
     }
 
-    // Copy Share Link using fallback execCommand for iframe compatibility
     function copyShareLink() {
       const tempInput = document.createElement('input');
       tempInput.value = publicLink();
@@ -1151,25 +1178,29 @@
       document.body.removeChild(tempInput);
     }
 
-    // Toast Helper
+    function shareOrContact() {
+      const text = encodeURIComponent(
+        `הזמנה למסיבת הפתעה ליום הולדת 60 של איריס קרני! 28.12.2026 בשעה 19:30 במסעדת פאפוס בשרים, רחובות. לאישור הגעה: ${publicLink()}`
+      );
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
   </script>
 </body>
