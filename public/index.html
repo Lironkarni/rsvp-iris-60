@@ -665,20 +665,26 @@
     let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
     const isAdminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      renderEventDetails();
-      updateGuestCountUI();
-      refreshDashboard();
-      applyAdminVisibility();
-      loadEventDetails();
+window.addEventListener('DOMContentLoaded', async () => {
+  const pathClean = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const onAdmin = pathClean === '/admin' || window.location.hash === '#admin';
 
-      if (adminToken) {
-        const ok = await loadGuests();
-        if (ok && isAdminRoute) switchTab('producer');
-      } else if (isAdminRoute) {
-        showLoginView();
-      }
-    });
+  if (onAdmin && !adminToken) {
+    showLoginView();
+  }
+
+  renderEventDetails();
+  updateGuestCountUI();
+  refreshDashboard();
+  applyAdminVisibility();
+  loadEventDetails();
+
+  if (adminToken) {
+    const ok = await loadGuests();
+    if (ok && onAdmin) switchTab('producer');
+    else if (!ok && onAdmin) showLoginView();
+  }
+});
 
     async function api(path, options = {}) {
       const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
